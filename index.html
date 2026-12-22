@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koolhydraten tikken</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://world.openfoodfacts.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#35123b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Outfit;src:url(outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170a1a);--ink:light-dark(#2b1030,#f8ecf6);--sub:light-dark(#715b74,#c3abc5);--top:light-dark(#35123b,#2a0e30);--soft:light-dark(#f6f0f6,#2a1730);--line:light-dark(#eae0ea,#42294a);--act:light-dark(#35123b,#ffb469);--on:light-dark(#fff,#2b1030);--warn:light-dark(#ffe3da,#5c2018);--sh:light-dark(#35123b1f,#0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font:500 36px/1.05 Outfit,Figtree,sans-serif;letter-spacing:-.02em}h2{font:500 22px/1.2 Outfit,Figtree,sans-serif;letter-spacing:-.01em;margin:32px 0 12px}
+button,input,textarea{font:inherit;color:inherit}[hidden]{display:none!important}button{cursor:pointer;border:0;border-radius:18px;min-height:52px;padding:12px 18px;background:var(--soft);font-weight:600;text-align:start;transition:transform .15s}button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+input,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+label{display:block;font-weight:700;margin-top:14px}
+.w{max-width:620px;margin:auto;padding-inline:16px}
+header{background:var(--top);color:#fff;padding-block:30px 26px}header p{margin-top:8px;color:#e6cfe6}
+main{padding-block:18px 190px}
+.go{background:var(--act);color:var(--on);width:100%;text-align:center;font-size:19px;min-height:62px;border-radius:31px;box-shadow:0 10px 24px var(--sh)}
+.full{width:100%;margin-top:10px}.sub{color:var(--sub);font-size:15px}
+.note{background:var(--soft);border-radius:18px;padding:16px 18px;margin-top:14px}.warn{background:var(--warn)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cats button{position:relative;overflow:hidden;height:168px;padding:16px;border-radius:26px;color:#2b1030;font:500 21px/1.1 Outfit,Figtree,sans-serif;display:flex;align-items:flex-start;box-shadow:0 12px 26px var(--sh)}
+.cats button:nth-child(1){background:linear-gradient(160deg,#ffd39a,#ffab57)}.cats button:nth-child(2){background:linear-gradient(160deg,#ffc3b5,#f58a78)}.cats button:nth-child(3){background:linear-gradient(160deg,#e3d2ff,#b79af0)}.cats button:nth-child(4){background:linear-gradient(160deg,#ffeb9c,#f9cf45)}
+.cats svg{position:absolute;right:-8px;bottom:-12px;width:92%;height:136px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.fav{width:100%;margin-bottom:8px}.fav b,.it>b{font:500 24px Outfit,Figtree,sans-serif;white-space:nowrap}.it>b{font-size:19px}
+.it{padding:14px 0;border-bottom:1px solid var(--line)}
+.it>div:first-child{flex:1}.st{display:flex;align-items:center;gap:6px;flex:none}
+.st{background:var(--soft);border-radius:26px;padding:3px}.st button{width:46px;min-height:44px;padding:0;text-align:center;font-size:18px;border-radius:23px;background:none}.st .p{background:var(--act);color:var(--on)}.st output{width:32px;text-align:center;font:500 20px Outfit,Figtree,sans-serif}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding:4px;scrollbar-width:none}.tabs button{flex:none;border-radius:26px}.on{background:var(--act)!important;color:var(--on)}
+#bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px 14px}
+.hero{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;margin-bottom:14px;padding:18px 20px;border-radius:26px;background:var(--top);color:#fff;box-shadow:0 12px 26px var(--sh)}.hero span{color:#e6cfe6;font-weight:400;font-size:15px}.hero b{grid-column:1;font-size:18px}.hero strong{grid-area:1/2/3/3;font:500 38px Outfit,Figtree,sans-serif;color:#ffbf7d;white-space:nowrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.two button{text-align:center}
+.scan{position:relative;margin:0;padding:22px;border-radius:26px;background:var(--act);color:var(--on);text-align:center;font-size:19px;box-shadow:0 10px 24px var(--sh)}.scan input{position:absolute;inset:0;opacity:0;height:100%;padding:0;cursor:pointer}.scan:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}nav button{min-height:48px;padding:8px;text-align:center;border-radius:24px;background:none;color:var(--sub)}nav .on{background:var(--soft)!important;color:var(--ink)}
+.h{background:var(--soft);border-radius:22px;padding:16px 18px;margin-bottom:10px}.h>.row>b{font:500 28px Outfit,Figtree,sans-serif;white-space:nowrap}.h .three{margin-top:12px}.h .three button,.h textarea{background:var(--bg)}.h .three button{padding:8px 4px}.h p{overflow-wrap:anywhere}.pill{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:14px;background:var(--bg);font-weight:600;font-size:15px}
+.big{margin:-20px calc(50% - 50vw) 22px;padding:12px 16px 40px;background:var(--top);color:#ffbf7d;border-radius:0 0 36px 36px;font:300 clamp(120px,44vw,190px)/.9 Outfit,Figtree,sans-serif;text-align:center;letter-spacing:-.06em}
+.big small{display:block;margin-top:14px;font:500 20px Figtree,sans-serif;letter-spacing:0;color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three button{text-align:center}
+ol{margin:0;padding-left:22px}li{margin:6px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="w"><h1 id="ti">Wat ga je eten?</h1><p id="su">Tik het aan. Wegen hoeft niet.</p></div></header>
+<main class="w" id="m"></main>
+<div id="bar" hidden><div class="w"><button class="go" id="next" data-a="result"></button><nav id="nav" aria-label="Onderdelen"><button data-a="home" data-t="home">Tellen</button><button data-a="all" data-t="list">Lijst</button><button data-a="hist" data-t="hist">Historie</button></nav></div></div>
+<script>
+{
+// naam | portie | gram koolhydraten | afwijkende waarde in andere lijst
+const RAW={
+brood:`Boterham|snee|15
+Broodje, zacht|stuk|21|23
+Pistolet|stuk|24
+Stokbrood|sneetje|5
+Krentenbrood|snee|18
+Krentenbol|stuk|26
+Croissant|stuk|17
+Beschuit|stuk|7
+Knäckebröd|stuk|6
+Cracker, groot|stuk|7
+Roggebrood, donker|snee|16
+Kaas, vleeswaren of ei|voor 1 snee|0
+Pindakaas|voor 1 snee|2
+Hagelslag|voor 1 snee|11
+Jam|voor 1 snee|9
+Chocoladepasta|voor 1 snee|9
+Honing|voor 1 snee|12
+Appelstroop|voor 1 snee|8`,
+warm:`Aardappel, gekookt|kleine, 50 g|8|9
+Aardappelpuree|opscheplepel|7
+Gebakken aardappel|opscheplepel|8
+Friet|opscheplepel|19
+Pasta, zonder saus|opscheplepel|14|10
+Pasta met vlees en saus|opscheplepel, 50 g|6
+Witte rijst|opscheplepel|18
+Zilvervliesrijst|opscheplepel|14
+Nasi|opscheplepel|13|15
+Bami|opscheplepel|11|16
+Couscous|opscheplepel, 30 g|7
+Stamppot|opscheplepel, 110 g|12
+Bruine of witte bonen|opscheplepel|10|11
+Pizza|kwart van 350 g|21.25|24
+Pannenkoek, naturel|stuk|20
+Hamburger met broodje|stuk|24
+Loempia|stuk|28
+Kroket|stuk|4
+Frikandel|stuk|6
+Kipschnitzel, gepaneerd|100 g|10
+Kaassoufflé|stuk|10
+Vlees, kip of vis zonder paneer|portie|0
+Groente, gekookt|opscheplepel|2
+Appelmoes|2 lepels|16
+Warme saus|sauslepel|2
+Ketchup|eetlepel|3
+Gebonden soep|kop|7`,
+tussen:`Appel|stuk|14|18
+Banaan|stuk|20|27
+Sinaasappel|stuk|9|13
+Mandarijn|stuk|5
+Peer|stuk|15
+Kiwi|stuk|7
+Druiven|trosje|19|21
+Aardbeien|schaaltje|5
+Yoghurt, naturel|schaaltje|6|7
+Yoghurt met fruit en suiker|schaaltje|21
+Kwark met fruit en suiker|schaaltje|17
+Vla|schaaltje|20|22
+Cruesli|eetlepel|7
+Koekje|stuk|7
+Stroopwafel|stuk|21
+Ontbijtkoek|plak|18
+Cake|plak|13
+Appeltaart|punt|41
+Slagroomtaart|punt|29
+Oliebol|stuk|26|27
+Chocolade|blokje|3|4
+Mars|stuk|41
+Mars, mini|stuk|14
+Bounty, mini|stuk|9
+Waterijs|stuk|11
+Chocoladekoekje|stuk|6
+Mariabiscuit|stuk|4
+Bonbon|stuk|10
+Snoepje|stuk|5
+Dropje|stuk|4
+Roomijs|bolletje|13|19
+Softijs|stuk|18
+Chips|handje|5
+Borrelnootjes|handje|12
+Noten|eetlepel|3
+Bitterbal|stuk|3`,
+drinken:`Water, thee of light-fris|glas|0
+Koffie met melk, zonder suiker|kop|1
+Frisdrank met suiker|groot glas, 250 ml|24
+Limonade met suiker|glas, 250 ml|21
+Sinaasappelsap|klein glas, 150 ml|14
+Appelsap|klein glas, 150 ml|12|17
+Melk|beker|10|12
+Chocolademelk|beker, 200 ml|24
+Drinkyoghurt, suikervrij|beker, 200 ml|10
+Bier (pils)|flesje|9
+Wijn, rood|glas|3`};
+const DB=Object.entries(RAW).flatMap(([c,t])=>t.split('\n').map(l=>{const[n,u,v,a]=l.split('|');return{c,n,u,v:+v,a:a?+a:+v}}));
+const TRAK=['Mars, mini','Bounty, mini','Snoepje','Cake','Koekje','Chocoladekoekje','Mariabiscuit','Waterijs','Chips','Dropje','Chocolade','Stroopwafel','Appeltaart','Slagroomtaart'];
+const CAT={alles:'Alles',trak:'Traktatie',brood:'Brood',warm:'Warm eten',tussen:'Tussendoor',drinken:'Drinken',eigen:'Eigen'};
+const PIC={
+brood:'<defs><linearGradient id="b1" x2="1" y2="1"><stop stop-color="#c9782c"/><stop offset="1" stop-color="#7d3b10"/></linearGradient><linearGradient id="b2" x2="1" y2="1"><stop stop-color="#fff3d6"/><stop offset="1" stop-color="#f3c98a"/></linearGradient></defs><ellipse cx="84" cy="112" rx="58" ry="9" fill="#b7601a" opacity=".45"/><g transform="rotate(9 80 60)"><path d="M46 46c-18-20 4-34 42-34s60 14 42 34v58q0 6-6 6H52q-6 0-6-6z" fill="#7d3b10"/><path d="M36 46c-18-20 4-34 42-34s60 14 42 34v58q0 6-6 6H42q-6 0-6-6z" fill="url(#b1)"/><path d="M43 46c-15-17 6-27 35-27s50 10 35 27v52q0 5-5 5H48q-5 0-5-5z" fill="url(#b2)"/><g fill="#dda55c"><ellipse cx="60" cy="40" rx="5" ry="3"/><ellipse cx="86" cy="34" rx="4" ry="2.500"/><ellipse cx="98" cy="54" rx="5" ry="3"/><ellipse cx="70" cy="62" rx="4" ry="3"/><ellipse cx="90" cy="80" rx="6" ry="3"/><ellipse cx="58" cy="84" rx="4" ry="2.500"/></g></g>',
+warm:'<defs><linearGradient id="w1" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcd3e6"/></linearGradient><linearGradient id="w2" x2="0" y2="1"><stop stop-color="#ffe9a3"/><stop offset="1" stop-color="#efb53a"/></linearGradient></defs><ellipse cx="86" cy="80" rx="74" ry="38" fill="#a83c33" opacity=".5"/><ellipse cx="84" cy="70" rx="74" ry="38" fill="#b9aac8"/><ellipse cx="84" cy="66" rx="74" ry="38" fill="url(#w1)"/><ellipse cx="84" cy="66" rx="52" ry="25" fill="#cfc3dc"/><ellipse cx="84" cy="68" rx="52" ry="24" fill="#f7f2fb"/><path d="M40 68c0-30 42-34 48-4 2 14-46 18-48 4z" fill="url(#w2)"/><path d="M52 54q8-8 18-5M58 62q9-6 18-1" stroke="#fff6d5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M84 74c-2-18 38-22 42-6 2 14-38 20-42 6z" fill="#8f2f1e"/><path d="M86 70c0-14 34-18 38-4 0 10-36 14-38 4z" fill="#d2553a"/><g fill="#2f7a3b"><circle cx="70" cy="82" r="8"/><circle cx="82" cy="84" r="7"/><circle cx="60" cy="80" r="5"/></g><g fill="#6fbd62"><circle cx="68" cy="79" r="5"/><circle cx="80" cy="81" r="4"/></g>',
+tussen:'<defs><radialGradient id="t1" cx=".32" cy=".3" r=".9"><stop stop-color="#ff8f73"/><stop offset=".45" stop-color="#dc3527"/><stop offset="1" stop-color="#7d0f1c"/></radialGradient></defs><ellipse cx="86" cy="114" rx="46" ry="9" fill="#6b48b0" opacity=".45"/><path d="M84 36c-24-14-52 0-49 34 3 30 26 50 49 42 23 8 46-12 49-42 3-34-25-48-49-34z" fill="url(#t1)"/><path d="M66 37q18 13 36 0-18 5-36 0z" fill="#5f0b16"/><path d="M84 40q-1-18 9-30" stroke="#5b3212" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M91 24c9-19 29-19 40-13-5 16-23 22-40 13z" fill="#3f8f3a"/><path d="M91 24q20-3 40-13-5 16-23 17z" fill="#27682c"/><path d="M48 58q3-13 14-15" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".65"/>',
+drinken:'<defs><linearGradient id="d1" x2="1"><stop stop-color="#ffb03b"/><stop offset=".6" stop-color="#ff7a1c"/><stop offset="1" stop-color="#cf4b05"/></linearGradient></defs><ellipse cx="88" cy="114" rx="40" ry="8" fill="#b98305" opacity=".5"/><path d="M88 96L116 0" stroke="#35123b" stroke-width="6" stroke-linecap="round"/><path d="M50 20h72l-9 88q-1 6-7 6H66q-6 0-7-6z" fill="#fff" opacity=".55"/><path d="M54 42h64l-7 64q-1 4-5 4H66q-4 0-5-4z" fill="url(#d1)"/><ellipse cx="86" cy="42" rx="32" ry="6" fill="#ffd07a"/><g fill="#fff" opacity=".5"><rect x="66" y="50" width="17" height="17" rx="4" transform="rotate(-14 74 58)"/><rect x="88" y="58" width="16" height="16" rx="4" transform="rotate(18 96 66)"/></g><path d="M61 48l5 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="50" cy="26" r="19" fill="#f58a1f"/><circle cx="50" cy="26" r="15" fill="#ffd894"/><path d="M50 13v26M37 26h26M41 17l18 18M59 17L41 35" stroke="#f58a1f" stroke-width="2"/>'};
+const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('kh_'+k))??d}catch{return d}};
+let mem=true;try{localStorage.setItem('kh_t','1');localStorage.removeItem('kh_t')}catch{mem=false}
+const save=k=>{try{localStorage.setItem('kh_'+k,JSON.stringify(D[k]))}catch{mem=false}};
+const D={ok:L('ok',false),fav:L('fav',[]),own:L('own',[]),log:L('log',[]),fix:L('fix',{k:'',g:'',l:''}),team:L('team',false),plan:L('plan',null),draft:L('draft',null),prod:L('prod',{})};
+const PK=()=>({code:'',n:'',p:'',w:'',s:'',m:'deel',d:'0.25',q:'1',g:'',src:''});
+let S={v:'home',cat:'brood',cart:{},late:0,q:'',fixed:0,pk:PK(),msg:'',hq:'',hf:'',open:0,max:40,undo:0,pl:0};
+if(D.draft&&Date.now()-D.draft.t<72e5&&D.draft.c)S.cart=D.draft.c;
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=n=>String(Math.round(n*10)/10).replace('.',','),num=s=>{const n=parseFloat(String(s).replace(',','.'));return Number.isFinite(n)?n:NaN};
+const lines=()=>Object.values(S.cart);
+const tot=(c=lines())=>c.reduce((t,x)=>({v:t.v+x.v*x.q,lo:t.lo+Math.min(x.v,x.a)*x.q,hi:t.hi+Math.max(x.v,x.a)*x.q}),{v:0,lo:0,hi:0});
+const eaten=()=>S.fixed||Math.round(tot().v);
+const enter=()=>S.late?Math.floor(eaten()/2):eaten();
+const desc=c=>c.map(x=>(x.q===1?'':F(x.q)+'× ')+x.n).join(', ');
+const add=(x,q)=>{const o=S.cart[x.n],n=Math.min(20,Math.max(0,(o?o.q:0)+q));S.fixed=0;if(n)S.cart[x.n]={n:x.n,u:x.u,v:x.v,a:x.a,q:n};else delete S.cart[x.n];keepDraft()};
+const keepDraft=()=>{D.draft=!S.late&&lines().length?{t:Date.now(),c:S.cart}:null;save('draft')};
+const clear=()=>{S.cart={};S.fixed=0;S.late=0;S.pl=0;keepDraft();S.q='';S.msg=''};
+const today=()=>{const d=new Date().toDateString();return D.log.filter(x=>new Date(x.t).toDateString()===d)};
+const hm=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+const B=(a,t,c='full',x='')=>`<button class="${c}" data-a="${a}" data-x="${E(x)}">${t}</button>`;
+const RT={goed:'Klopte',hoog:'Daarna hoog',laag:'Daarna laag'};
+const day=t=>{const d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);return d.toDateString()===n.toDateString()?'Vandaag':d.toDateString()===y.toDateString()?'Gisteren':d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',...(d.getFullYear()!==n.getFullYear()&&{year:'numeric'})})};
+const key=c=>c.map(x=>x.n+'*'+x.q).sort().join('|');
+const hits=()=>{const q=S.hq.trim().toLowerCase();return D.log.filter(x=>(!S.hf||(S.hf==='geen'?!x.r:x.r===S.hf))&&(!q||(x.d+' '+(x.o||'')+' '+x.g+' '+day(x.t)).toLowerCase().includes(q))).sort((a,b)=>b.t-a.t)};
+const card=x=>`<div class="h"><div class="row"><div><b>${E(x.d)}</b><p class="sub">${hm(x.t)}</p></div><b>${x.g} g</b></div>${S.open==x.t?`<div class="three">${Object.entries(RT).map(([k,n])=>`<button class="${x.r===k?'on':''}" aria-pressed="${x.r===k}" data-a="rate" data-x="${k}">${n}</button>`).join('')}</div>${x.r==='laag'?'<p class="note warn">Nu nog laag? Behandel dat eerst. Gebeurt dit vaker, bespreek het met je diabetesteam.</p>':''}<label for="no">Opmerking (mag leeg)</label><textarea id="no" data-n="${x.t}" rows="2" maxlength="300" placeholder="Bijvoorbeeld: gesport, of toch meer gegeten">${E(x.o||'')}</textarea>${x.c?B('again','Zelfde maaltijd opnieuw'):''}${B('del','Wis uit historie','full',x.t)}${B('open','Klaar','full',0)}`:`${x.r?`<span class="pill">${RT[x.r]}</span>`:''}${x.o?`<p>${E(x.o)}</p>`:''}${B('open',x.r||x.o?'Aanpassen':'Klopte het?','full',x.t).replace('<button ','<button style="background:var(--bg)" ')}`}</div>`;
+const usual=()=>{const n=new Date(),now=Date.now(),wk=d=>d.getDay()%6===0,m=d=>d.getHours()*60+d.getMinutes();if(D.log.some(x=>now-x.t<36e5&&now>=x.t))return null;
+const g={};D.log.forEach(x=>{const d=new Date(x.t);if(!x.c||/^Achteraf/.test(x.d)||now-x.t>28*864e5||x.t>now||wk(d)!==wk(n)||Math.abs(m(d)-m(n))>75)return;const k=key(x.c);(g[k]??={n:0,t:0,c:x.c,d:x.d}).n++;if(x.t>=g[k].t)g[k].t=x.t});
+const b=Object.values(g).sort((a,b)=>b.n-a.n||b.t-a.t)[0];return b&&b.n>1?b:null};
+const hero=(a,k,d,g)=>`<button class="hero" data-a="${a}"><span>${k}</span><b>${E(d)}</b><strong>${g} g</strong></button>`;
+const quick=[{n:'2 boterhammen, kaas of vlees',c:[['Boterham',2],['Kaas, vleeswaren of ei',2]]},{n:'2 boterhammen met hagelslag',c:[['Boterham',2],['Hagelslag',2]]}].map(f=>({n:f.n,c:f.c.map(([n,q])=>{const{u,v,a}=DB.find(d=>d.n===n);return{n,u,v,a,q}})}));
+const lateNote=()=>S.late?`<p class="note">Je was vergeten in te voeren. Tel wat je <b>al gegeten</b> hebt. Daarna zie je de helft.</p>`:'';
+
+const V={
+start(){return['Even vooraf','Eén keer lezen, daarna nooit meer.',`<ol>
+<li>Deze app telt <b>koolhydraten</b>. Hij geeft geen insulineadvies en is geen medisch hulpmiddel.</li>
+<li>Alle getallen zijn schattingen. Klopt er iets niet met het etiket of met wat je diabetesteam zegt, volg dan die.</li>
+<li>Je voert het getal zelf in. Kijk altijd na wat de pomp voorstelt.</li>
+<li>Is je glucose laag of voel je je zo? Behandel dat eerst, volgens je eigen afspraken.</li></ol>
+<p class="note">Wat je bewaart, blijft in deze browser op je telefoon.</p>`+B('ok','Begrepen, beginnen','go full')]},
+home(){const t=today();return['Wat ga je eten?','Tik het aan. Wegen hoeft niet.',
+`${mem?'':'<p class="note warn">Bewaren lukt niet in deze browser. Tellen werkt wel.</p>'}
+${S.undo?`<p class="note" role="status" style="margin:0 0 14px">${D.log[0]?.g} g genoteerd. <button data-a="undo" style="background:var(--bg);margin-left:6px">Ongedaan maken</button></p>`:''}
+${lines().length?`<div class="note" style="margin:0 0 14px"><b>Nog niet afgerond:</b> ${E(desc(lines()))}. ${B('stop','Wis dit en begin opnieuw').replace('<button ','<button style="background:var(--bg)" ')}</div>`:''}
+${D.plan?hero('plan','Klaargezet, '+day(D.plan.t).toLowerCase()+' om '+hm(D.plan.t),desc(D.plan.c),Math.round(tot(D.plan.c).v))+B('noplan','Klaargezette maaltijd wissen').replace('"full"','"full" style="margin:-4px 0 14px"'):''}
+${(()=>{const u=!lines().length&&!D.plan&&usual();return u?hero('usual','Wat je meestal rond deze tijd eet',desc(u.c),Math.round(tot(u.c).v)):''})()}
+<div class="cats">${Object.keys(PIC).map(c=>`<button data-a="cat" data-x="${c}"><svg viewBox="0 0 160 124" aria-hidden="true">${PIC[c]}</svg>${CAT[c]}</button>`).join('')}</div>
+<div class="two">${B('cat','Traktatie','','trak')}${B('late','Vergeten','')}</div>${B('pack','Product scannen')}
+<h2>In één tik</h2>${[...D.fav,...quick].map((f,i)=>`<button class="fav row" data-a="fav" data-x="${i}"><span>${E(f.n)}</span><b>${Math.round(tot(f.c).v)} g</b></button>`).join('')}
+
+<h2>Vandaag ingevoerd</h2>${t.length?`<p><b>${t.length}×</b>, voor het laatst om ${hm(Math.max(...t.map(x=>x.t)))}.</p>${B('hist','Bekijk historie')}`:'<p class="sub">Nog niets.</p>'}
+${B('set','Instellingen en back-up')}`]},
+hist(){const r=hits();let dd='';return['Historie','Wat je invoerde, en of het klopte.',`<input id="hq" type="search" aria-label="Zoek in historie" placeholder="Zoek eten, dag of opmerking" value="${E(S.hq)}">
+<div class="tabs">${Object.entries({'':'Alles',...RT,geen:'Nog niet beoordeeld'}).map(([k,n])=>`<button class="${k===S.hf?'on':''}" data-a="hf" data-x="${k}">${n}</button>`).join('')}</div>
+${r.slice(0,S.max).map(x=>{const d=day(x.t),h=d===dd?'':`<h2>${d}</h2>`;dd=d;return h+card(x)}).join('')||`<p class="note">${D.log.length?'Niets gevonden.':'Nog leeg. Na je eerste invoer staat die hier.'}</p>`}
+${r.length>S.max?B('more','Toon meer'):''}${r.length?B('team2','Kopieer deze lijst voor je diabetesteam'):''}<p role="status">${E(S.msg)}</p>
+<p class="sub" style="margin-top:14px">Hoog of laag komt niet altijd door het tellen. Ook beweging, stress en het moment van invoeren tellen mee. De app past daarom niets vanzelf aan.</p>`]},
+list(){const own=D.own.map(x=>({...x,c:'eigen'})),q=S.q.trim().toLowerCase();
+const r=[...own,...DB].filter(x=>q?x.n.toLowerCase().includes(q):S.cat==='alles'||(S.cat==='trak'?TRAK.includes(x.n):x.c===S.cat));let cc='';
+return[q?'Zoeken':S.cat==='alles'?'Lijst':CAT[S.cat],'+1 is een hele portie, +½ een halve.',`${lateNote()}<input id="q" type="search" aria-label="Zoek eten" placeholder="Zoek, bijvoorbeeld rijst" value="${E(S.q)}">
+<div class="tabs">${Object.entries(CAT).map(([c,n])=>`<button class="${c===S.cat&&!q?'on':''}" data-a="cat" data-x="${c}">${n}</button>`).join('')}</div>
+${S.cat==='trak'&&!q?'<p class="note">Zelfgemaakt of iets anders? Kies wat er het meest op lijkt. Neem je het mee naar huis, dan hoef je het nu niet te tellen.</p>':''}${S.cat==='warm'&&!q?'<p class="note">Een opscheplepel is een gewone volle lepel waarmee je opschept, ongeveer 50 à 60 g. Een flinke berg telt als twee.</p>':''}
+${r.map(x=>{const h=(q||S.cat==='alles')&&x.c!==cc?`<h2>${CAT[x.c]}</h2>`:'';cc=x.c;return h+`<div class="it row"><div><b>${E(x.n)}</b><br><span class="sub">${E(x.u)}: ${F(x.v)} g${Math.abs(x.a-x.v)>=5?` (andere lijst: ${F(x.a)})`:''}</span></div><div class="st">${S.cart[x.n]?`<button data-a="min" data-x="${E(x.n)}" aria-label="Minder ${E(x.n)}">−</button><output>${F(S.cart[x.n].q)}</output>`:''}<button data-a="half" data-x="${E(x.n)}" aria-label="Halve ${E(x.n)} erbij">+½</button><button class="p" data-a="plus" data-x="${E(x.n)}" aria-label="Meer ${E(x.n)}">+1</button></div></div>`}).join('')||`<p class="note">${q?'Niet gevonden.':'Nog geen eigen producten.'} Heb je het pak? Scan het dan.</p>`}
+${B('pack','Product scannen of uitrekenen')}${B('home','Terug naar het begin')}`]},
+pack(){const p=S.pk,kn=Object.entries(D.prod).sort((a,b)=>b[1].t-a[1].t);return['Product scannen','Maak een foto van de streepjescode.',`${lateNote()}
+<label class="scan" for="ph">Maak een foto van de code<input id="ph" type="file" accept="image/*" capture="environment"></label>
+<p class="note" id="sm" role="status" ${S.msg?'':'hidden'}>${E(S.msg)}</p>
+${!p.code&&!p.n&&kn.length?`<h2>Eerder gebruikt</h2>${kn.slice(0,12).map(([c,x])=>`<div class="it row"><b style="font:600 17px Figtree,sans-serif;white-space:normal">${E(x.n)}</b><div style="display:flex;gap:6px;flex:none">${B('prod','Kies','',c)}${B('dprod','Wis','',c)}</div></div>`).join('')}`:''}
+<h2>${p.n?E(p.n):'Of vul het etiket in'}</h2>
+<label for="pn">Wat is het?</label><input id="pn" data-p="n" maxlength="60" value="${E(p.n)}" placeholder="Bijvoorbeeld lasagne">
+<label for="pp">Koolhydraten per 100 g of ml</label><input id="pp" data-p="p" inputmode="decimal" value="${E(p.p)}">
+<p class="sub">Pasta of rijst? Neem de waarde en het gewicht van droog product.</p>
+<label for="pw">Inhoud van het hele pak in g of ml</label><input id="pw" data-p="w" inputmode="decimal" value="${E(p.w)}">
+<label for="ps">Aantal stuks in het pak (mag leeg)</label><input id="ps" data-p="s" inputmode="numeric" value="${E(p.s)}">
+<h2>Hoeveel neem je?</h2><div class="three">${[['deel','Deel van pak'],['stuks','Stuks'],['gram','Gram of ml']].map(([m,n])=>`<button class="${m===p.m?'on':''}" data-a="pm" data-x="${m}">${n}</button>`).join('')}</div>
+${p.m==='deel'?`<div class="three" style="margin-top:8px">${[['1','Heel'],['0.75','Driekwart'],['0.5','Half'],['0.3333','Een derde'],['0.25','Een kwart'],['0.125','Een achtste']].map(([d,n])=>`<button class="${d===p.d?'on':''}" data-a="deel" data-x="${d}">${n}</button>`).join('')}</div>`:p.m==='stuks'?`<label for="pq">Hoeveel stuks?</label><input id="pq" data-p="q" inputmode="decimal" value="${E(p.q)}">`:`<label for="pg">Hoeveel gram of ml?</label><input id="pg" data-p="g" inputmode="decimal" value="${E(p.g)}" placeholder="Een glas is ongeveer 200 ml">`}
+<p class="note" id="po"></p>${B('padd','Neem dit voorstel over','go full')}${p.n||p.code?B('pnew','Ander product'):''}${B('home','Terug naar het begin')}`]},
+late(){return['Vergeten?','Goed dat je het nu nog nakijkt.',`<p class="note warn"><b>Voer niet zomaar alles alsnog in.</b> De pomp kan al zelf hebben bijgestuurd. Samen met een volle maaltijd kan dat te veel insuline zijn.</p>`+(D.team?`<h2>Wanneer begon je met eten?</h2>${B('l1','Minder dan 30 minuten geleden')}${B('l2','30 minuten geleden of langer')}`:`<p class="note">Medtronic heeft een advies voor vergeten maaltijden. Vraag je diabetesteam of dat ook voor jou geldt. Zet het daarna aan bij Instellingen. Bel tot die tijd bij twijfel je diabetesteam.</p>${B('set','Naar Instellingen')}`)+B('home','Terug naar het begin')]},
+late2(){return['Geen koolhydraten invoeren','Je at 30 minuten of langer geleden.',`<ol><li>Open de bolusfunctie op je pomp.</li><li>Laat de koolhydraten op <b>0 g</b> staan.</li><li>Stelt de pomp een correctie voor? Volg dan je afspraken met je team.</li><li>Stelt de pomp niets voor, dan hoef je niets te doen.</li></ol><p class="sub" style="margin-top:14px">Dit is het advies van Medtronic voor de 780G in SmartGuard. Buiten SmartGuard geldt het niet: volg dan je eigen afspraken.</p>`+B('home','Klaar','go full')]},
+result(){const t=tot(),e=enter(),last=D.log.filter(x=>Date.now()-x.t<36e5).sort((a,b)=>b.t-a.t)[0],alc=lines().some(x=>/^(Bier|Wijn)/.test(x.n));
+if(!e)return['Niets in te voeren','Hier zitten geen koolhydraten in.',`<p class="big">0<small>gram</small></p>${B('stop','Klaar','go full')}${B('back','Nog iets toevoegen')}`];
+return[S.late?'Voer de helft in':'Voer dit in op je pomp',S.fixed?'Je vaste hoeveelheid':'Koolhydraten',`<p class="big">${e}<small> gram</small></p>
+${S.late?`<p class="note">Je at ${eaten()} g. De helft is ${e} g, naar het Medtronic-advies binnen 30 minuten na het begin van de maaltijd. Alleen in SmartGuard.</p>`:''}
+${last?`<p class="note warn"><b>Let op:</b> om ${hm(last.t)} voerde je al ${last.g} g in. Tel nu alleen wat er nieuw bij komt.</p>`:''}
+${e>150?'<p class="note warn"><b>Dit is erg veel.</b> Kloppen de aantallen?</p>':''}
+${!S.fixed&&t.hi-t.lo>=5?`<p class="note">Voedingslijsten verschillen hier: ${Math.round(t.lo)} tot ${Math.round(t.hi)} g.</p>`:''}
+${(()=>{const p=!S.fixed&&D.log.filter(x=>x.c&&x.r&&key(x.c)===key(lines())).sort((a,b)=>b.t-a.t)[0];return p?`<p class="note"><b>Vorige keer met deze maaltijd:</b> ${p.g} g ingevoerd, ${RT[p.r].toLowerCase()}.${p.o?' “'+E(p.o)+'”':''}</p>`:''})()}
+${alc?'<p class="note">Alcohol kan je glucose uren later laten dalen, ook ’s nachts. Volg je eigen afspraken.</p>':''}
+${B('done','Ik heb het ingevoerd','go full')}${S.late||S.fixed?'':B('later','Zet klaar voor straks')}
+<p class="note">${S.late?'':'Liefst 15 tot 20 minuten vóór het eten, raadt Medtronic aan. '}Weet je niet of je alles opeet? Voer eerst in wat je zeker eet, en de rest als je het neemt. Glucose laag? Eerst behandelen.</p>
+${S.fixed?'':`<h2>Je maaltijd</h2>${lines().map(x=>`<div class="it row"><span>${F(x.q)}× ${E(x.n)}</span><b>${F(x.v*x.q)} g</b></div>`).join('')}
+<label for="fn">Eet je dit vaker? Bewaar als één tik</label><input id="fn" maxlength="40" value="${E(desc(lines()).slice(0,40))}">${B('sfav','Bewaar deze maaltijd')}<p role="status">${E(S.msg)}</p>${B('back','Nog iets toevoegen')}`}${B('stop','Annuleren')}`]},
+set(){return['Instellingen','',`<h2>Vergeten maaltijd</h2><p>Medtronic-advies in SmartGuard: binnen 30 minuten de helft van de koolhydraten, daarna geen koolhydraten meer en alleen een correctie als de pomp die voorstelt.</p>${B('team',D.team?'Staat aan: besproken met mijn team':'Zet aan: ik heb dit besproken met mijn team',D.team?'full on':'full')}
+${D.fav.length?`<h2>Bewaarde maaltijden</h2>${D.fav.map((f,i)=>`<div class="it row"><span>${E(f.n)}</span>${B('dfav','Wis','',i)}</div>`).join('')}`:''}
+${D.own.length?`<h2>Eigen producten</h2>${D.own.map((f,i)=>`<div class="it row"><span>${E(f.n)}, ${F(f.v)} g</span>${B('down','Wis','',i)}</div>`).join('')}`:''}
+<h2>Back-up</h2><p>Wis je de browsergegevens, dan ben je alles kwijt. Een foto van een code wordt alleen op je telefoon gelezen en niet bewaard. Bij een nieuw product gaat alleen het productnummer naar Open Food Facts. Kopieer de tekst en bewaar hem in je notities.</p>${B('copy','Kopieer back-up')}
+<label for="bk">Back-up terugzetten</label><textarea id="bk" rows="3" placeholder="Plak hier je back-up"></textarea>${B('rest','Zet terug')}<p role="status">${E(S.msg)}</p>
+<h2>Waar komen de getallen vandaan?</h2><p class="sub">Koolhydratenlijsten van Radboudumc en Rivas, krentenbol van ZGT. Verschillen ze, dan rekent de app meestal met het laagste getal, omdat te veel invoeren een lage glucose kan geven. Bij pasta is het hogere getal gekozen, omdat twee bronnen daarop uitkomen. Het advies voor vergeten maaltijden komt van Medtronic.</p>${B('home','Klaar','go full')}`]}};
+
+const gr=x=>num(String(x).trim().replace(/^(\d)\.(\d{3})\b/,'$1$2'));
+const packOf=()=>{const k=S.pk,p=num(k.p),w=gr(k.w),st=num(k.s),q=num(k.q),g=gr(k.g),W=w>=10&&w<=5000;let a=NaN,l='',why='';
+if(!(p>=0&&p<=100))why='Vul de koolhydraten per 100 g in. Dat is nooit meer dan 100.';
+else if(k.m==='gram'){if(g>0&&g<=3000){a=g;l=F(g)+' g of ml'}else why='Vul in hoeveel gram of ml je neemt.'}
+else if(!W)why='Vul de inhoud van het pak in grammen in: 1 kilo is 1000.';
+else if(k.m==='stuks'){if(st>=1&&st<=200&&q>0&&q<=st){a=w/st*q;l=F(q)+(q===1?' stuk':' stuks')}else why=st>=1?'Dat zijn meer stuks dan er in het pak zitten.':'Vul in hoeveel stuks er in het pak zitten.'}
+else{a=w*k.d;l={1:'heel pak',.75:'driekwart pak',.5:'half pak',.3333:'een derde pak',.25:'kwart pak',.125:'een achtste pak'}[+k.d]}
+return{g:a*p/100,l,why}};
+const packOut=()=>{const o=packOf();if($('po'))$('po').innerHTML=o.why?E(o.why):`Voorstel voor ${E(o.l)}: <b style="font-size:24px">${Math.round(o.g)} g</b> koolhydraten.`};
+// Streepjescode lezen gebeurt op de telefoon zelf; de foto gaat nergens heen.
+const gtin=t=>{t=String(t);const m=/^\d{8}$|^\d{12,14}$/.test(t)?t:(t.match(/(?:\/01\/|\(01\)|^01)(\d{14})/)||[])[1];return m?(m.length===8?m:m.replace(/^0+(?=\d{12,}$)/,'').padStart(13,'0')):''};
+const lib=()=>window.ZXing?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='zxing.min.js';x.onload=ok;x.onerror=no;document.head.append(x)});
+const readCode=async f=>{await lib();const Z=window.ZXing,u=URL.createObjectURL(f),im=new Image();try{im.src=u;await im.decode();
+const hints=new Map([[Z.DecodeHintType.TRY_HARDER,true],[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.QR_CODE]]]);let other=false;
+for(const rot of[0,90])for(const[size,crop]of[[1400,1],[900,1],[1200,.6],[500,1],[1200,.35]]){const W=im.naturalWidth*crop,H=im.naturalHeight*crop,k=Math.min(1,size/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k),c=document.createElement('canvas');c.width=rot?h:w;c.height=rot?w:h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(im,(im.naturalWidth-W)/2,(im.naturalHeight-H)/2,W,H,-w/2,-h/2,w,h);
+try{const rd=new Z.MultiFormatReader();rd.setHints(hints);const t=rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText(),g=gtin(t);if(g)return g;other=true}catch{}await new Promise(r=>setTimeout(r))}
+return other?'other':''}finally{URL.revokeObjectURL(u)}};
+// Opzoeken bij Open Food Facts werkt alleen waar de pagina naar buiten mag; anders vult zij het etiket één keer in.
+const lookup=async c=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),6000);try{const q=await fetch(`https://world.openfoodfacts.org/api/v2/product/${c}.json?fields=product_name,product_name_nl,brands,nutriments,product_quantity`,{signal:a.signal}),j=await q.json(),x=j.product;if(!x)return null;const p=num(x.nutriments?.carbohydrates_100g),w=num(x.product_quantity);return{n:String(x.product_name_nl||x.product_name||'').slice(0,60),p:p>=0&&p<=100?F(p):'',w:w>=10&&w<=5000?String(Math.round(w)):''}}catch{return null}finally{clearTimeout(t)}};
+let job=0;const scan=async f=>{const me=++job,say=m=>{S.msg=m;if(me===job&&S.v==='pack')draw()};S.pk=PK();say('Code lezen…');let c='';try{c=await readCode(f)}catch{}if(me!==job||S.v!=='pack')return;
+if(!c)return say('Geen code gevonden. Houd de streepjescode recht en scherp in beeld en probeer opnieuw, of vul het etiket in.');
+if(c==='other')return say('Dit is een code zonder productnummer. Neem de gewone streepjescode met cijfers eronder.');
+S.pk.code=c;const k=D.prod[c];if(k){Object.assign(S.pk,{n:k.n,p:k.p,w:k.w,s:k.s,src:'eigen'});return say('Herkend. Kies hoeveel je neemt.')}
+say('Opzoeken…');const o=await lookup(c);if(me!==job||S.v!=='pack')return;
+if(o&&(o.n||o.p)){Object.assign(S.pk,o,{src:'off'});return say('Gevonden bij Open Food Facts. Vergelijk de getallen even met het etiket, want er kunnen fouten in staan.')}
+say('Niet gevonden, of geen internet. Neem het etiket één keer over. De volgende keer herkent de app het.')};
+const draw=top=>{if(!D.ok)S.v='start';if(S.late&&Date.now()-S.late>6e5&&['list','pack','result'].includes(S.v)){clear();S.v='late'}
+const sl=document.querySelector('.tabs')?.scrollLeft||0,fl=document.activeElement?.getAttribute?.('aria-label');if(S.v==='result'&&!S.fixed&&!lines().length)S.v='home';const[t,s,h]=V[S.v]();$('ti').textContent=t;$('su').textContent=s;$('su').hidden=!s;$('m').innerHTML=h;
+const n=lines().length,b=n&&['home','list','pack'].includes(S.v),nv=['home','list','hist','pack','set'].includes(S.v);$('bar').hidden=!nv;$('next').hidden=!b;$('nav').querySelectorAll('button').forEach(x=>{const o=x.dataset.t===S.v;x.className=o?'on':'';o?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});if(b)$('next').textContent=`Verder met ${Math.round(tot().v)} g`;if(S.v==='pack')packOut();const tb=document.querySelector('.tabs');if(tb&&!top)tb.scrollLeft=sl;if(fl&&!top)[...document.querySelectorAll('[aria-label]')].find(x=>x.getAttribute('aria-label')===fl)?.focus({preventScroll:true});if(top)scrollTo(0,0)};
+// zoekveld zelf blijft staan, anders hapert het Android-toetsenbord
+const below=i=>{const el=$(i),t=document.createElement('div'),v=V[S.v]();t.innerHTML=v[2];while(el.nextSibling)el.nextSibling.remove();const n=t.querySelector('#'+i);while(n.nextSibling)el.parentNode.append(n.nextSibling);$('ti').textContent=v[0]};
+const leave=v=>{if(S.late&&['home','hist','set'].includes(v))clear();if(v!=='home')S.undo=0};
+const go=v=>{leave(v);S.v=v;S.msg='';draw(1);if(location.hash!=='#v-'+S.v)location.hash='v-'+S.v};
+addEventListener('hashchange',()=>{const v=location.hash.slice(3);if(V[v]&&v!==S.v&&D.ok&&v!=='start'){leave(v);S.v=v;S.msg='';draw(1)}});
+const find=n=>D.own.find(x=>x.n===n)||DB.find(x=>x.n===n)||S.cart[n];
+const A={ok(){D.ok=true;save('ok');go('home')},home(){S.q='';go('home')},cat(x){S.cat=x;S.q='';go('list')},
+plus(x){add(find(x),1);draw()},min(x){add(find(x),-1);draw()},half(x){add(find(x),.5);draw()},
+all(){S.cat='alles';S.q='';go('list')},hist(){S.open=0;S.max=40;go('hist')},hf(x){S.hf=x;S.open=0;S.msg='';draw()},open(x){S.open=+x;draw()},more(){S.max+=40;draw()},
+rate(k){const x=D.log.find(l=>l.t==S.open);if(!x)return;x.r=x.r===k?'':k;save('log');draw()},
+again(){const x=D.log.find(l=>l.t==S.open);if(!x?.c)return;clear();x.c.forEach(y=>S.cart[y.n]={...y});go('result')},
+async team2(){const t=hits().map(x=>`${new Date(x.t).toLocaleDateString('nl-NL')} ${hm(x.t)} | ${x.g} g | ${x.d} | ${x.r?RT[x.r]:'niet beoordeeld'}${x.o?' | '+x.o:''}`).join('\n');try{await navigator.clipboard.writeText(t);S.msg='Gekopieerd. Plak het in een bericht of notitie.'}catch{S.msg='Kopiëren lukt niet in deze browser.'}draw()},
+fav(x){const f=[...D.fav,...quick][x];clear();f.c.forEach(y=>S.cart[y.n]={...y});go('result')},
+pack(){go('pack')},deel(x){S.pk.d=x;draw()},
+padd(){const o=packOf(),k=S.pk;if(o.why){$('po').className='note warn';$('po').scrollIntoView({block:'center'});return}
+const nm=k.n.trim()||'Uit pak',v=Math.round(o.g*10)/10,b0=nm+' ('+o.l+')';let base=b0;for(let i=2;S.cart[base]&&S.cart[base].v!==v;i++)base=b0+' '+i;const x={n:base,u:'portie',v,a:v};
+if(k.n.trim()){const c=k.code||'n:'+nm.toLowerCase();D.prod[c]={n:nm,p:k.p,w:k.w,s:k.s,t:Date.now()};save('prod')}
+D.own=[x,...D.own.filter(o=>o.n!==base)].slice(0,100);save('own');add(x,1);S.pk=PK();go('result')},
+pm(x){S.pk.m=x;draw()},pnew(){job++;S.pk=PK();S.msg='';draw(1)},prod(c){const k=D.prod[c];S.pk={...PK(),code:/^\d+$/.test(c)?c:'',n:k.n,p:k.p,w:k.w,s:k.s};S.msg='';draw(1)},dprod(c){delete D.prod[c];save('prod');draw()},
+late(){clear();go('late')},l1(){S.late=Date.now();S.cat='brood';go('list')},l2(){go('late2')},set(){go('set')},result(){go('result')},back(){go('list')},stop(){clear();go('home')},
+plan(){const c=D.plan.c,t=D.plan.t;clear();c.forEach(y=>S.cart[y.n]={...y});S.pl=t;go('result')},noplan(){D.plan=null;save('plan');draw()},later(){D.plan={t:Date.now(),c:lines()};save('plan');clear();go('home')},
+usual(){const u=usual();if(!u)return draw();clear();u.c.forEach(y=>S.cart[y.n]={...y});go('result')},
+undo(){const x=D.log.shift();save('log');S.undo=0;clear();if(x?.c&&!/^Achteraf/.test(x.d))x.c.forEach(y=>S.cart[y.n]={...y});keepDraft();draw(1)},
+done(){lock=Date.now()+500;if(S.pl){D.plan=null;save('plan')}D.log=[{t:Date.now(),g:enter(),d:(S.late?'Achteraf, helft: ':'')+(S.fixed?'Vaste hoeveelheid':desc(lines())),...(!S.fixed&&{c:lines()})},...D.log].slice(0,1000);save('log');clear();S.undo=1;go('home')},
+del(x){D.log=D.log.filter(l=>l.t!=x);save('log');draw()},
+sfav(){const n=$('fn').value.trim()||'Mijn maaltijd';D.fav=[{n,c:lines()},...D.fav.filter(f=>f.n!==n)].slice(0,30);save('fav');S.msg='Bewaard. Hij staat nu op het beginscherm.';draw()},
+dfav(x){D.fav.splice(x,1);save('fav');draw()},down(x){D.own.splice(x,1);save('own');draw()},team(){D.team=!D.team;save('team');draw()},
+async copy(){const t=JSON.stringify({fav:D.fav,own:D.own,fix:D.fix,log:D.log,prod:D.prod});try{await navigator.clipboard.writeText(t);S.msg='Gekopieerd.';draw()}catch{$('bk').value=t;$('bk').select()}},
+rest(){try{const j=JSON.parse($('bk').value),n=v=>typeof v==='number'&&v>=0&&v<=5000,it=x=>x&&typeof x.n==='string'&&typeof x.u==='string'&&n(x.v)&&n(x.a);
+if(!Array.isArray(j.fav)||!Array.isArray(j.own)||!Array.isArray(j.log)||!j.fav.every(f=>f&&typeof f.n==='string'&&Array.isArray(f.c)&&f.c.every(x=>it(x)&&n(x.q)))||!j.own.every(it)||!j.log.every(x=>x&&n(x.g)&&typeof x.t==='number'&&typeof x.d==='string'))throw 0;
+D.fav=j.fav;D.own=j.own;D.log=j.log.map(x=>({t:x.t,g:x.g,d:x.d,...(RT[x.r]&&{r:x.r}),...(typeof x.o==='string'&&{o:x.o.slice(0,300)}),...(Array.isArray(x.c)&&x.c.every(y=>it(y)&&n(y.q))&&{c:x.c})}));for(const k of'kgl'){const v=num(j.fix?.[k]);D.fix[k]=v>0&&v<=150?String(Math.round(v)):''}
+D.prod={};for(const[c,x]of Object.entries(j.prod||{}))if(x&&[x.n,x.p,x.w,x.s].every(y=>typeof y==='string')&&n(num(x.p)))D.prod[c]={n:x.n.slice(0,60),p:x.p,w:x.w,s:x.s,t:+x.t||0};
+['fav','own','log','fix','prod'].forEach(save);S.msg='Teruggezet.'}catch{S.msg='Dit is geen geldige back-up. Er is niets veranderd.'}draw()}};
+let lock=0;
+document.addEventListener('click',e=>{if(Date.now()<lock)return;const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.x)});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='ph'&&t.files[0])scan(t.files[0])});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'||t.id==='hq'){const i=t.id;S[i]=t.value;below(i)}else if(t.dataset.n){const x=D.log.find(l=>l.t==t.dataset.n);if(x){x.o=t.value;save('log')}}else if(t.dataset.p){S.pk[t.dataset.p]=t.value;packOut()}else if(t.dataset.f){const v=num(t.value);D.fix[t.dataset.f]=v>0&&v<=150?String(Math.round(v)):'';save('fix')}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(S.v==='result'||S.v==='home')&&document.activeElement?.id!=='fn')draw()});
+const h=window.claude?.hot;h?.snapshot?.(()=>S);
+const boot=d=>{if(d?.v&&V[d.v])S={...S,...d,pk:{...PK(),...d.pk}};draw()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>
