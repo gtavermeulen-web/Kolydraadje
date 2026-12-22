@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Koolhydraten tikken</title>
+<title>Kolydraadje</title>
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://world.openfoodfacts.org; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#35123b">
@@ -27,9 +27,10 @@ main{padding-block:18px 190px}
 .full{width:100%;margin-top:10px}.sub{color:var(--sub);font-size:15px}
 .note{background:var(--soft);border-radius:18px;padding:16px 18px;margin-top:14px}.warn{background:var(--warn)}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cats button{position:relative;overflow:hidden;height:168px;padding:16px;border-radius:26px;color:#2b1030;font:500 21px/1.1 Outfit,Figtree,sans-serif;display:flex;align-items:flex-start;box-shadow:0 12px 26px var(--sh)}
+.cats button{position:relative;overflow:hidden;height:138px;padding:14px 16px;border-radius:26px;color:#2b1030;font:500 21px/1.1 Outfit,Figtree,sans-serif;display:flex;align-items:flex-start;box-shadow:0 12px 26px var(--sh)}
 .cats button:nth-child(1){background:linear-gradient(160deg,#ffd39a,#ffab57)}.cats button:nth-child(2){background:linear-gradient(160deg,#ffc3b5,#f58a78)}.cats button:nth-child(3){background:linear-gradient(160deg,#e3d2ff,#b79af0)}.cats button:nth-child(4){background:linear-gradient(160deg,#ffeb9c,#f9cf45)}
-.cats svg{position:absolute;right:-8px;bottom:-12px;width:92%;height:136px}
+.cats svg{position:absolute;right:-8px;bottom:-12px;width:84%;height:112px}
+.cats button:nth-child(5){background:linear-gradient(160deg,#c9e6ff,#7db8ee)}.cats button:nth-child(6){background:linear-gradient(160deg,#ffd3e2,#f58db3)}.gr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.gr button{min-height:44px;padding:6px 14px;border-radius:22px;font-size:15px;background:none;border:2px solid var(--line)}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
 .fav{width:100%;margin-bottom:8px}.fav b,.it>b{font:500 24px Outfit,Figtree,sans-serif;white-space:nowrap}.it>b{font-size:19px}
 .it{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -55,111 +56,252 @@ ol{margin:0;padding-left:22px}li{margin:6px 0}
 // naam | portie | gram koolhydraten | afwijkende waarde in andere lijst
 const RAW={
 brood:`Boterham|snee|15
+Boterham, koolhydraatarm|snee|7
 Broodje, zacht|stuk|21|23
 Pistolet|stuk|24
 Stokbrood|sneetje|5
-Krentenbrood|snee|18
-Krentenbol|stuk|26
+Turks brood|snee, 30 g|16
+Wrap, groot|stuk, 62 g|32
 Croissant|stuk|17
-Beschuit|stuk|7
-Knäckebröd|stuk|6
-Cracker, groot|stuk|7
+Krentenbol|stuk|19|26
+Krentenbrood|snee|15|18
+Suikerbrood|snee|27
 Roggebrood, donker|snee|16
-Kaas, vleeswaren of ei|voor 1 snee|0
+Beschuit|stuk|7
+Cracker, groot|stuk|7
+Knäckebröd|stuk|6
+Rijstwafel|stuk|4|6`,
+beleg:`Kaas, vleeswaren of ei|voor 1 snee|0
+Smeerkaas of paté|voor 1 snee|1
+Sandwichspread of groentespread|voor 1 snee|2
 Pindakaas|voor 1 snee|2
-Hagelslag|voor 1 snee|11
 Jam|voor 1 snee|9
+Halvajam|voor 1 snee|4
+Hagelslag|voor 1 snee|11
+Vruchtenhagel of muisjes|voor 1 snee|15
 Chocoladepasta|voor 1 snee|9
 Honing|voor 1 snee|12
 Appelstroop|voor 1 snee|8`,
-warm:`Aardappel, gekookt|kleine, 50 g|8|9
-Aardappelpuree|opscheplepel|7
-Gebakken aardappel|opscheplepel|8
-Friet|opscheplepel|19
-Pasta, zonder saus|opscheplepel|14|10
-Pasta met vlees en saus|opscheplepel, 50 g|6
-Witte rijst|opscheplepel|18
-Zilvervliesrijst|opscheplepel|14
-Nasi|opscheplepel|13|15
-Bami|opscheplepel|11|16
-Couscous|opscheplepel, 30 g|7
-Stamppot|opscheplepel, 110 g|12
-Bruine of witte bonen|opscheplepel|10|11
-Pizza|kwart van 350 g|21.25|24
-Pannenkoek, naturel|stuk|20
-Hamburger met broodje|stuk|24
-Loempia|stuk|28
-Kroket|stuk|4
-Frikandel|stuk|6
-Kipschnitzel, gepaneerd|100 g|10
-Kaassoufflé|stuk|10
-Vlees, kip of vis zonder paneer|portie|0
-Groente, gekookt|opscheplepel|2
-Appelmoes|2 lepels|16
-Warme saus|sauslepel|2
-Ketchup|eetlepel|3
-Gebonden soep|kop|7`,
-tussen:`Appel|stuk|14|18
+granen:`Cruesli|eetlepel|7
+Muesli|eetlepel|6|7
+Cornflakes|eetlepel|3
+Brinta|eetlepel|3|4
+Havermout, droog|eetlepel|3
+Havermoutpap zonder suiker|schaaltje|12|15
+Weetabix|stuk|13
+Ontbijtkoek|plak|18
+Suiker|theelepel|2`,
+zuivel:`Kwark, naturel|schaaltje, 150 g|6
+Kwark met fruit en suiker|schaaltje, 150 g|17|24
+Yoghurt, naturel|schaaltje, 150 g|6|7
+Bulgaarse yoghurt|schaaltje, 150 g|9
+Vanilleyoghurt|schaaltje, 150 g|20
+Yoghurt met fruit en suiker|schaaltje, 150 g|21|24
+Sojayoghurt met fruit|schaaltje|15`,
+fruit:`Appel|stuk|14|18
 Banaan|stuk|20|27
+Peer|stuk|15|18
 Sinaasappel|stuk|9|13
 Mandarijn|stuk|5
-Peer|stuk|15
-Kiwi|stuk|7
+Kiwi|stuk|7|9
 Druiven|trosje|19|21
 Aardbeien|schaaltje|5
-Yoghurt, naturel|schaaltje|6|7
-Yoghurt met fruit en suiker|schaaltje|21
-Kwark met fruit en suiker|schaaltje|17
-Vla|schaaltje|20|22
-Cruesli|eetlepel|7
-Koekje|stuk|7
-Stroopwafel|stuk|21
-Ontbijtkoek|plak|18
-Cake|plak|13
-Appeltaart|punt|41
-Slagroomtaart|punt|29
-Oliebol|stuk|26|27
-Chocolade|blokje|3|4
-Mars|stuk|41
-Mars, mini|stuk|14
-Bounty, mini|stuk|9
-Waterijs|stuk|11
+Blauwe bessen|schaaltje|6
+Frambozen|schaaltje|5
+Kersen|schaaltje|21|23
+Ananas|schijf|12
+Mango|halve|19|20
+Meloen|schijf|7|8
+Watermeloen|grote schijf|24
+Perzik|stuk|9
+Nectarine|stuk|6
+Pruim|stuk|4
+Rozijnen|eetlepel|8
+Dadel, gedroogd|stuk|4`,
+soep:`Heldere soep|kop|5
+Tomatensoep|soeplepel, 150 ml|6
+Gebonden soep|kop|7|8
+Erwtensoep|bord|23
+Linzensoep|bord|8
+Cup-a-soup|kop|9
+Soepstengel|stuk|3|4`,
+basis:`Aardappel, gekookt|kleine, 50 g|8|9
+Aardappelpuree|opscheplepel|7
+Gebakken aardappel|opscheplepel|8
+Friet (patat)|opscheplepel|19
+Friet (patat), snackbar|bakje, 150 g|57
+Pasta, zonder saus|opscheplepel|14|10
+Witte rijst|opscheplepel|18
+Zilvervliesrijst|opscheplepel|14|16
+Mie of noedels|opscheplepel|10|14
+Mihoen|opscheplepel|18
+Couscous|opscheplepel, 30 g|7|8
+Bulgur|opscheplepel|7
+Bruine of witte bonen|opscheplepel|10|11
+Kapucijners|opscheplepel|7|10
+Linzen|opscheplepel|8
+Maïskolf|stuk|20`,
+gerecht:`Pasta met vlees en saus|opscheplepel, 50 g|6
+Lasagne|opscheplepel, 50 g|6
+Ravioli|opscheplepel, 50 g|6
+Nasi|opscheplepel|13|15
+Bami|opscheplepel|11|16
+Stamppot|opscheplepel, 110 g|12|14
+Chili con carne|opscheplepel|6
+Pizza|kwart van 350 g|21.25|24
+Pannenkoek, naturel|stuk, 70 g|20
+Pannenkoek, groot|stuk, 100 g|29
+Poffertjes|10 stuks|34
+Poffertjes met boter en suiker|15 stuks|76
+Loempia|stuk|28
+Loempia, Vietnamees|stuk|13
+Hamburger met broodje|stuk|24|28
+Broodje shoarma met saus|stuk, 150 g|31
+Hartige taart|punt|20`,
+vlees:`Vlees, kip of vis zonder paneer|portie|0
+Schnitzel, gepaneerd|stuk|9|11
+Gehaktbal|stuk|8
+Kipnugget|stuk|2|4
+Visstick|stuk|3|4
+Kibbeling|portie|3
+Saté met saus|stokje|3|4
+Vegetarische burger|stuk|7|8
+Vegetarische schnitzel|stuk|10`,
+saus:`Groente, gekookt|opscheplepel|2
+Doperwten met wortel|opscheplepel|4
+Salade zonder dressing|schaaltje|1
+Appelmoes|2 lepels|16
+Stoofpeertjes|schaaltje|18
+Warme saus|sauslepel|2
+Pindasaus|sauslepel|6
+Ketchup|eetlepel|3
+Mayonaise of fritessaus|eetlepel|1|2
+Ketjap, zoet|eetlepel|8
+Kroepoek|10 stuks|6`,
+toetje:`Vla|schaaltje|20|22
+Vla, suikervrij|schaaltje|14
+Pudding|schaaltje|26|32
+Chocolademousse|bakje|16
+Tiramisu|portie|30
+Rijstepap zonder suiker|schaaltje|17
+Roomijs|bolletje|13|19
+Sorbetijs|bolletje|11
+Softijs|stuk|18
+Waterijs|stuk|11|12
+Cornetto|stuk|26
+Magnum|stuk|27|28
+Slagroom met suiker|toef|2`,
+hartig:`Chips|handje|5
+Chips, klein zakje|zakje, 30 g|13|15
+Chips, bakje|bakje, 50 g|25
+Popcorn|handje|7
+Popcorn, zoet|zakje, 70 g|54
+Borrelnootjes|handje|12
+Japanse mix|handje|8|17
+Noten|eetlepel|3
+Pinda's|eetlepel|3
+Studentenhaver|eetlepel|8
+Zoute stokjes|10 stuks|7
+Tuc of zout koekje|stuk|2|3
+Toastje|stuk|4
+Kaas of worst|blokje|0
+Olijven|10 stuks|0
+Bitterbal|stuk|3|5
+Kroket|stuk, 70 g|12
+Frikandel|stuk|6
+Frikandel speciaal|stuk|12
+Kaassoufflé|stuk|10|17
+Bamibal of nasibal|stuk|23|26
+Saucijzenbroodje|stuk, 70 g|23
+Worstenbroodje|stuk|26`,
+zoet:`Koekje|stuk|7
 Chocoladekoekje|stuk|6
 Mariabiscuit|stuk|4
-Bonbon|stuk|10
+Speculaasje|stuk|5
+Pepernoten|3 stuks|6
+Stroopwafel|stuk|21|28
+Gevulde koek|stuk|35|37
+Roze koek|stuk|33
+Eierkoek|stuk, 30 g|18|20
+Mueslireep|stuk|13|19
+Sultana|stuk|10
+Liga Milkbreak|stuk|12
+Cake|plak|13
+Brownie|stuk, 65 g|33
+Donut|stuk|20
+Luikse wafel|stuk|29
+Appelflap|stuk|36
+Amandelbroodje|stuk|30
+Koffiebroodje|stuk|36
+Oliebol|stuk|26|27
+Appelbeignet|stuk|16|20
+Appeltaart|punt|41
+Slagroomtaart|punt|29|31
+Kwarktaart|punt|25
+Vlaai met fruit|punt|35
+Tompouce|stuk|25|37
+Chocolade|blokje|3|4
+Bonbon|stuk|8|10
+KitKat|1 staafje|6
+Mars|stuk|35|41
+Mars, mini|stuk|14
+Snickers|stuk|25
+Snickers, mini|stuk|11
+Twix|2 staafjes|39
+Bounty|stuk|31|32
+Bounty, mini|stuk|9
+M&M's|minizakje|12|14
+Smarties|minidoosje|10
 Snoepje|stuk|5
-Dropje|stuk|4
-Roomijs|bolletje|13|19
-Softijs|stuk|18
-Chips|handje|5
-Borrelnootjes|handje|12
-Noten|eetlepel|3
-Bitterbal|stuk|3`,
+Winegum|stuk|4
+Dropje|stuk|3|4
+Spekkie|stuk|5
+Lolly|stuk|10`,
 drinken:`Water, thee of light-fris|glas|0
 Koffie met melk, zonder suiker|kop|1
+Latte macchiato|beker|9
+Suikerklontje|stuk|4
+Melk|beker|10|12
+Karnemelk|beker, 200 ml|7|9
+Sojamelk|beker|4|5
+Chocolademelk|beker, 200 ml|24|29
+Drinkyoghurt met suiker|beker, 200 ml|28|31
+Drinkyoghurt, suikervrij|beker, 200 ml|10
+Yakult|flesje|10
+Cola of frisdrank|glas, 150 ml|16
 Frisdrank met suiker|groot glas, 250 ml|24
+Energydrank|blikje, 250 ml|28
+IJsthee|glas|12
 Limonade met suiker|glas, 250 ml|21
 Sinaasappelsap|klein glas, 150 ml|14
 Appelsap|klein glas, 150 ml|12|17
-Melk|beker|10|12
-Chocolademelk|beker, 200 ml|24
-Drinkyoghurt, suikervrij|beker, 200 ml|10
-Bier (pils)|flesje|9
-Wijn, rood|glas|3`};
+Bier (pils)|flesje, 300 ml|9
+Bier (pils), glas|glas, 200 ml|6|8
+Bier, alcoholvrij|flesje|18
+Wijn, rood of rosé|glas|3
+Wijn, wit droog|glas|1
+Wijn, wit zoet|glas|6
+Port|glas|7`};
 const DB=Object.entries(RAW).flatMap(([c,t])=>t.split('\n').map(l=>{const[n,u,v,a]=l.split('|');return{c,n,u,v:+v,a:a?+a:+v}}));
-const TRAK=['Mars, mini','Bounty, mini','Snoepje','Cake','Koekje','Chocoladekoekje','Mariabiscuit','Waterijs','Chips','Dropje','Chocolade','Stroopwafel','Appeltaart','Slagroomtaart'];
-const CAT={alles:'Alles',trak:'Traktatie',brood:'Brood',warm:'Warm eten',tussen:'Tussendoor',drinken:'Drinken',eigen:'Eigen'};
+const TRAK=['Mars, mini','Snickers, mini','Bounty, mini','KitKat','Snoepje','Lolly','Dropje','Spekkie','Winegum','Smarties',"M&M's",'Chocolade','Koekje','Chocoladekoekje','Mariabiscuit','Pepernoten','Stroopwafel','Eierkoek','Cake','Donut','Oliebol','Appeltaart','Slagroomtaart','Tompouce','Waterijs','Chips','Chips, klein zakje','Popcorn'];
+const GR={brood:'Brood',beleg:'Beleg',granen:'Ontbijtgranen',zuivel:'Yoghurt en kwark',fruit:'Fruit',soep:'Soep',basis:'Aardappel, rijst, pasta',gerecht:'Gerechten',vlees:'Vlees, vis, vega',saus:'Groente en saus',toetje:'Toetjes en ijs',hartig:'Hartig en chips',zoet:'Koek en snoep',drinken:'Drinken',eigen:'Eigen'};
+const MO={ontbijt:['brood','beleg','granen','zuivel','fruit'],lunch:['brood','beleg','soep','hartig','zuivel','fruit'],avond:['basis','gerecht','vlees','saus','soep','toetje'],tussen:['hartig','zoet','fruit','zuivel','toetje'],drinken:['drinken'],eigen:['eigen']};
+const LU=['Saucijzenbroodje','Worstenbroodje','Kroket','Frikandel','Kaassoufflé'];
+const CAT={alles:'Alles',ontbijt:'Ontbijt',lunch:'Lunch',avond:'Avondeten',tussen:'Snack',drinken:'Drinken',trak:'Traktatie',eigen:'Eigen'};
+const plat=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const PIC={
-brood:'<defs><linearGradient id="b1" x2="1" y2="1"><stop stop-color="#c9782c"/><stop offset="1" stop-color="#7d3b10"/></linearGradient><linearGradient id="b2" x2="1" y2="1"><stop stop-color="#fff3d6"/><stop offset="1" stop-color="#f3c98a"/></linearGradient></defs><ellipse cx="84" cy="112" rx="58" ry="9" fill="#b7601a" opacity=".45"/><g transform="rotate(9 80 60)"><path d="M46 46c-18-20 4-34 42-34s60 14 42 34v58q0 6-6 6H52q-6 0-6-6z" fill="#7d3b10"/><path d="M36 46c-18-20 4-34 42-34s60 14 42 34v58q0 6-6 6H42q-6 0-6-6z" fill="url(#b1)"/><path d="M43 46c-15-17 6-27 35-27s50 10 35 27v52q0 5-5 5H48q-5 0-5-5z" fill="url(#b2)"/><g fill="#dda55c"><ellipse cx="60" cy="40" rx="5" ry="3"/><ellipse cx="86" cy="34" rx="4" ry="2.500"/><ellipse cx="98" cy="54" rx="5" ry="3"/><ellipse cx="70" cy="62" rx="4" ry="3"/><ellipse cx="90" cy="80" rx="6" ry="3"/><ellipse cx="58" cy="84" rx="4" ry="2.500"/></g></g>',
-warm:'<defs><linearGradient id="w1" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcd3e6"/></linearGradient><linearGradient id="w2" x2="0" y2="1"><stop stop-color="#ffe9a3"/><stop offset="1" stop-color="#efb53a"/></linearGradient></defs><ellipse cx="86" cy="80" rx="74" ry="38" fill="#a83c33" opacity=".5"/><ellipse cx="84" cy="70" rx="74" ry="38" fill="#b9aac8"/><ellipse cx="84" cy="66" rx="74" ry="38" fill="url(#w1)"/><ellipse cx="84" cy="66" rx="52" ry="25" fill="#cfc3dc"/><ellipse cx="84" cy="68" rx="52" ry="24" fill="#f7f2fb"/><path d="M40 68c0-30 42-34 48-4 2 14-46 18-48 4z" fill="url(#w2)"/><path d="M52 54q8-8 18-5M58 62q9-6 18-1" stroke="#fff6d5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M84 74c-2-18 38-22 42-6 2 14-38 20-42 6z" fill="#8f2f1e"/><path d="M86 70c0-14 34-18 38-4 0 10-36 14-38 4z" fill="#d2553a"/><g fill="#2f7a3b"><circle cx="70" cy="82" r="8"/><circle cx="82" cy="84" r="7"/><circle cx="60" cy="80" r="5"/></g><g fill="#6fbd62"><circle cx="68" cy="79" r="5"/><circle cx="80" cy="81" r="4"/></g>',
-tussen:'<defs><radialGradient id="t1" cx=".32" cy=".3" r=".9"><stop stop-color="#ff8f73"/><stop offset=".45" stop-color="#dc3527"/><stop offset="1" stop-color="#7d0f1c"/></radialGradient></defs><ellipse cx="86" cy="114" rx="46" ry="9" fill="#6b48b0" opacity=".45"/><path d="M84 36c-24-14-52 0-49 34 3 30 26 50 49 42 23 8 46-12 49-42 3-34-25-48-49-34z" fill="url(#t1)"/><path d="M66 37q18 13 36 0-18 5-36 0z" fill="#5f0b16"/><path d="M84 40q-1-18 9-30" stroke="#5b3212" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M91 24c9-19 29-19 40-13-5 16-23 22-40 13z" fill="#3f8f3a"/><path d="M91 24q20-3 40-13-5 16-23 17z" fill="#27682c"/><path d="M48 58q3-13 14-15" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".65"/>',
-drinken:'<defs><linearGradient id="d1" x2="1"><stop stop-color="#ffb03b"/><stop offset=".6" stop-color="#ff7a1c"/><stop offset="1" stop-color="#cf4b05"/></linearGradient></defs><ellipse cx="88" cy="114" rx="40" ry="8" fill="#b98305" opacity=".5"/><path d="M88 96L116 0" stroke="#35123b" stroke-width="6" stroke-linecap="round"/><path d="M50 20h72l-9 88q-1 6-7 6H66q-6 0-7-6z" fill="#fff" opacity=".55"/><path d="M54 42h64l-7 64q-1 4-5 4H66q-4 0-5-4z" fill="url(#d1)"/><ellipse cx="86" cy="42" rx="32" ry="6" fill="#ffd07a"/><g fill="#fff" opacity=".5"><rect x="66" y="50" width="17" height="17" rx="4" transform="rotate(-14 74 58)"/><rect x="88" y="58" width="16" height="16" rx="4" transform="rotate(18 96 66)"/></g><path d="M61 48l5 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="50" cy="26" r="19" fill="#f58a1f"/><circle cx="50" cy="26" r="15" fill="#ffd894"/><path d="M50 13v26M37 26h26M41 17l18 18M59 17L41 35" stroke="#f58a1f" stroke-width="2"/>'};
+ontbijt:'<defs><linearGradient id="o1" x2="1" y2="1"><stop stop-color="#7a4fd0"/><stop offset="1" stop-color="#40207f"/></linearGradient></defs><ellipse cx="84" cy="114" rx="52" ry="8" fill="#8a5a00" opacity=".35"/><path d="M22 58h124c0 34-24 54-46 54H68C46 112 22 92 22 58z" fill="url(#o1)"/><ellipse cx="84" cy="58" rx="62" ry="20" fill="#9c78e6"/><ellipse cx="84" cy="59" rx="55" ry="16" fill="#fffaf2"/><g fill="#dc3527"><path d="M50 50q12-10 20 2-4 14-12 14-8-4-8-16z"/><path d="M98 46q12-6 18 5-4 12-12 11-7-5-6-16z"/></g><g fill="#3f8f3a"><path d="M52 49l7-6 9 6-8 3z"/><path d="M99 45l7-5 8 6-7 2z"/></g><g fill="#3b4aa8"><circle cx="82" cy="54" r="6"/><circle cx="90" cy="64" r="6"/><circle cx="76" cy="66" r="5"/></g><g fill="#e0a04a"><ellipse cx="108" cy="67" rx="6" ry="3"/><ellipse cx="60" cy="70" rx="5" ry="3"/><ellipse cx="122" cy="60" rx="5" ry="3"/></g><path d="M34 72q4 20 18 30" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/>',
+lunch:'<defs><linearGradient id="b1" x2="1" y2="1"><stop stop-color="#c9782c"/><stop offset="1" stop-color="#7d3b10"/></linearGradient><linearGradient id="b2" x2="1" y2="1"><stop stop-color="#fff3d6"/><stop offset="1" stop-color="#f3c98a"/></linearGradient></defs><ellipse cx="84" cy="112" rx="58" ry="9" fill="#b7601a" opacity=".45"/><g transform="rotate(9 80 60)"><path d="M46 46c-18-20 4-34 42-34s60 14 42 34v58q0 6-6 6H52q-6 0-6-6z" fill="#7d3b10"/><path d="M36 46c-18-20 4-34 42-34s60 14 42 34v58q0 6-6 6H42q-6 0-6-6z" fill="url(#b1)"/><path d="M43 46c-15-17 6-27 35-27s50 10 35 27v52q0 5-5 5H48q-5 0-5-5z" fill="url(#b2)"/><g fill="#dda55c"><ellipse cx="60" cy="40" rx="5" ry="3"/><ellipse cx="86" cy="34" rx="4" ry="2.500"/><ellipse cx="98" cy="54" rx="5" ry="3"/><ellipse cx="70" cy="62" rx="4" ry="3"/><ellipse cx="90" cy="80" rx="6" ry="3"/><ellipse cx="58" cy="84" rx="4" ry="2.500"/></g></g>',
+avond:'<defs><linearGradient id="w1" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcd3e6"/></linearGradient><linearGradient id="w2" x2="0" y2="1"><stop stop-color="#ffe9a3"/><stop offset="1" stop-color="#efb53a"/></linearGradient></defs><ellipse cx="86" cy="80" rx="74" ry="38" fill="#a83c33" opacity=".5"/><ellipse cx="84" cy="70" rx="74" ry="38" fill="#b9aac8"/><ellipse cx="84" cy="66" rx="74" ry="38" fill="url(#w1)"/><ellipse cx="84" cy="66" rx="52" ry="25" fill="#cfc3dc"/><ellipse cx="84" cy="68" rx="52" ry="24" fill="#f7f2fb"/><path d="M40 68c0-30 42-34 48-4 2 14-46 18-48 4z" fill="url(#w2)"/><path d="M52 54q8-8 18-5M58 62q9-6 18-1" stroke="#fff6d5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M84 74c-2-18 38-22 42-6 2 14-38 20-42 6z" fill="#8f2f1e"/><path d="M86 70c0-14 34-18 38-4 0 10-36 14-38 4z" fill="#d2553a"/><g fill="#2f7a3b"><circle cx="70" cy="82" r="8"/><circle cx="82" cy="84" r="7"/><circle cx="60" cy="80" r="5"/></g><g fill="#6fbd62"><circle cx="68" cy="79" r="5"/><circle cx="80" cy="81" r="4"/></g>',
+tussen:'<defs><linearGradient id="t1" x2="1" y2="1"><stop stop-color="#f0503c"/><stop offset="1" stop-color="#a01524"/></linearGradient><linearGradient id="t2" x2="1" y2="1"><stop stop-color="#ffe28a"/><stop offset="1" stop-color="#f0a92e"/></linearGradient></defs><ellipse cx="86" cy="115" rx="54" ry="8" fill="#6b48b0" opacity=".45"/><g stroke="#d98a1c" stroke-width="1.5" fill="url(#t2)"><ellipse cx="58" cy="30" rx="20" ry="13" transform="rotate(-28 58 30)"/><ellipse cx="104" cy="26" rx="21" ry="13" transform="rotate(24 104 26)"/><ellipse cx="80" cy="20" rx="19" ry="13" transform="rotate(-6 80 20)"/></g><path d="M36 36l8 5 8-5 8 5 8-5 8 5 8-5 8 5 8-5 8 5 8-5 8 5 6-5 4 74q-46 10-96 0z" fill="url(#t1)"/><path d="M112 40l12-4 4 74q-10 2-20 3z" fill="#7d0f1c" opacity=".45"/><circle cx="80" cy="76" r="22" fill="#ffe9b0"/><ellipse cx="80" cy="76" rx="16" ry="11" transform="rotate(-20 80 76)" fill="url(#t2)" stroke="#d98a1c" stroke-width="1.5"/><path d="M45 50l-2 48" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/>',
+drinken:'<defs><linearGradient id="d1" x2="1"><stop stop-color="#ffb03b"/><stop offset=".6" stop-color="#ff7a1c"/><stop offset="1" stop-color="#cf4b05"/></linearGradient></defs><ellipse cx="88" cy="114" rx="40" ry="8" fill="#b98305" opacity=".5"/><path d="M88 96L116 0" stroke="#35123b" stroke-width="6" stroke-linecap="round"/><path d="M50 20h72l-9 88q-1 6-7 6H66q-6 0-7-6z" fill="#fff" opacity=".55"/><path d="M54 42h64l-7 64q-1 4-5 4H66q-4 0-5-4z" fill="url(#d1)"/><ellipse cx="86" cy="42" rx="32" ry="6" fill="#ffd07a"/><g fill="#fff" opacity=".5"><rect x="66" y="50" width="17" height="17" rx="4" transform="rotate(-14 74 58)"/><rect x="88" y="58" width="16" height="16" rx="4" transform="rotate(18 96 66)"/></g><path d="M61 48l5 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="50" cy="26" r="19" fill="#f58a1f"/><circle cx="50" cy="26" r="15" fill="#ffd894"/><path d="M50 13v26M37 26h26M41 17l18 18M59 17L41 35" stroke="#f58a1f" stroke-width="2"/>',
+trak:'<defs><linearGradient id="k1" x2="1"><stop stop-color="#5fd0c5"/><stop offset="1" stop-color="#1f8d89"/></linearGradient><linearGradient id="k2" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffb3cd"/></linearGradient></defs><ellipse cx="86" cy="115" rx="42" ry="7" fill="#17635f" opacity=".45"/><path d="M50 68h72l-10 42q-1 4-6 4H66q-5 0-6-4z" fill="url(#k1)"/><path d="M64 70l6 43M79 70l2 43M94 70l-2 43M108 70l-6 43" stroke="#12706c" stroke-width="3" opacity=".6"/><path d="M42 66c-4-14 10-20 16-20 0-14 14-18 20-18 2-8 6-12 10-14 2 8 10 10 10 18 12 2 16 10 14 18 12 0 20 10 14 18-6 6-78 6-84-2z" fill="url(#k2)"/><path d="M58 47q26 10 52 0M66 32q16 6 32-2" stroke="#f58db3" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="87" cy="13" r="9" fill="#dc3527"/><circle cx="84" cy="10" r="2.500" fill="#fff" opacity=".8"/><g stroke-width="4" stroke-linecap="round"><path d="M60 58l5 3" stroke="#7a4fd0"/><path d="M82 42l5-3" stroke="#f9a825"/><path d="M104 56l5 3" stroke="#1f8d89"/><path d="M84 60l6 0" stroke="#dc3527"/></g>'};
 const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('kh_'+k))??d}catch{return d}};
 let mem=true;try{localStorage.setItem('kh_t','1');localStorage.removeItem('kh_t')}catch{mem=false}
 const save=k=>{try{localStorage.setItem('kh_'+k,JSON.stringify(D[k]))}catch{mem=false}};
 const D={ok:L('ok',false),fav:L('fav',[]),own:L('own',[]),log:L('log',[]),fix:L('fix',{k:'',g:'',l:''}),team:L('team',false),plan:L('plan',null),draft:L('draft',null),prod:L('prod',{})};
 const PK=()=>({code:'',n:'',p:'',w:'',s:'',m:'deel',d:'0.25',q:'1',g:'',src:''});
-let S={v:'home',cat:'brood',cart:{},late:0,q:'',fixed:0,pk:PK(),msg:'',hq:'',hf:'',open:0,max:40,undo:0,pl:0};
+let S={v:'home',cat:'ontbijt',g:'',cart:{},late:0,q:'',fixed:0,pk:PK(),msg:'',hq:'',hf:'',open:0,max:40,undo:0,pl:0};
 if(D.draft&&Date.now()-D.draft.t<72e5&&D.draft.c)S.cart=D.draft.c;
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const F=n=>String(Math.round(n*10)/10).replace('.',','),num=s=>{const n=parseFloat(String(s).replace(',','.'));return Number.isFinite(n)?n:NaN};
@@ -187,7 +329,7 @@ const quick=[{n:'2 boterhammen, kaas of vlees',c:[['Boterham',2],['Kaas, vleeswa
 const lateNote=()=>S.late?`<p class="note">Je was vergeten in te voeren. Tel wat je <b>al gegeten</b> hebt. Daarna zie je de helft.</p>`:'';
 
 const V={
-start(){return['Even vooraf','Eén keer lezen, daarna nooit meer.',`<ol>
+start(){return['Kolydraadje','Even vooraf. Eén keer lezen, daarna nooit meer.',`<ol>
 <li>Deze app telt <b>koolhydraten</b>. Hij geeft geen insulineadvies en is geen medisch hulpmiddel.</li>
 <li>Alle getallen zijn schattingen. Klopt er iets niet met het etiket of met wat je diabetesteam zegt, volg dan die.</li>
 <li>Je voert het getal zelf in. Kijk altijd na wat de pomp voorstelt.</li>
@@ -200,7 +342,7 @@ ${lines().length?`<div class="note" style="margin:0 0 14px"><b>Nog niet afgerond
 ${D.plan?hero('plan','Klaargezet, '+day(D.plan.t).toLowerCase()+' om '+hm(D.plan.t),desc(D.plan.c),Math.round(tot(D.plan.c).v))+B('noplan','Klaargezette maaltijd wissen').replace('"full"','"full" style="margin:-4px 0 14px"'):''}
 ${(()=>{const u=!lines().length&&!D.plan&&usual();return u?hero('usual','Wat je meestal rond deze tijd eet',desc(u.c),Math.round(tot(u.c).v)):''})()}
 <div class="cats">${Object.keys(PIC).map(c=>`<button data-a="cat" data-x="${c}"><svg viewBox="0 0 160 124" aria-hidden="true">${PIC[c]}</svg>${CAT[c]}</button>`).join('')}</div>
-<div class="two">${B('cat','Traktatie','','trak')}${B('late','Vergeten','')}</div>${B('pack','Product scannen')}
+<div class="two">${B('pack','Product scannen','')}${B('late','Vergeten','')}</div>
 <h2>In één tik</h2>${[...D.fav,...quick].map((f,i)=>`<button class="fav row" data-a="fav" data-x="${i}"><span>${E(f.n)}</span><b>${Math.round(tot(f.c).v)} g</b></button>`).join('')}
 
 <h2>Vandaag ingevoerd</h2>${t.length?`<p><b>${t.length}×</b>, voor het laatst om ${hm(Math.max(...t.map(x=>x.t)))}.</p>${B('hist','Bekijk historie')}`:'<p class="sub">Nog niets.</p>'}
@@ -211,11 +353,15 @@ ${r.slice(0,S.max).map(x=>{const d=day(x.t),h=d===dd?'':`<h2>${d}</h2>`;dd=d;ret
 ${r.length>S.max?B('more','Toon meer'):''}${r.length?B('team2','Kopieer deze lijst voor je diabetesteam'):''}<p role="status">${E(S.msg)}</p>
 <p class="sub" style="margin-top:14px">Hoog of laag komt niet altijd door het tellen. Ook beweging, stress en het moment van invoeren tellen mee. De app past daarom niets vanzelf aan.</p>`]},
 list(){const own=D.own.map(x=>({...x,c:'eigen'})),q=S.q.trim().toLowerCase();
-const r=[...own,...DB].filter(x=>q?x.n.toLowerCase().includes(q):S.cat==='alles'||(S.cat==='trak'?TRAK.includes(x.n):x.c===S.cat));let cc='';
-return[q?'Zoeken':S.cat==='alles'?'Lijst':CAT[S.cat],'+1 is een hele portie, +½ een halve.',`${lateNote()}<input id="q" type="search" aria-label="Zoek eten" placeholder="Zoek, bijvoorbeeld rijst" value="${E(S.q)}">
+const mo=MO[S.cat]||Object.keys(GR),all=[...own,...DB],pq=plat(q);
+const opn=q?all.filter(x=>plat(x.n).includes(pq)):[];
+let r=q?(opn.length?opn:all.filter(x=>plat(x.u+' '+GR[x.c]).includes(pq))).sort((a,b)=>plat(b.n).startsWith(pq)-plat(a.n).startsWith(pq)):S.cat==='trak'?TRAK.map(n=>DB.find(x=>x.n===n)):mo.flatMap(g=>all.filter(x=>x.c===g&&(S.cat!=='lunch'||g!=='hartig'||LU.includes(x.n))));
+const gs=q||S.cat==='trak'?[]:mo.filter(g=>r.some(x=>x.c===g));if(gs.includes(S.g))r=r.filter(x=>x.c===S.g);let cc='';const kop=S.cat!=='trak'||q;
+return[q?'Zoeken':S.cat==='alles'?'Lijst':CAT[S.cat],S.cat==='tussen'&&!q?'Voor tussendoor en ’s avonds. +1 is een hele portie.':'+1 is een hele portie, +½ een halve.',`${lateNote()}<input id="q" type="search" aria-label="Zoek eten" placeholder="Zoek, bijvoorbeeld rijst" value="${E(S.q)}">
 <div class="tabs">${Object.entries(CAT).map(([c,n])=>`<button class="${c===S.cat&&!q?'on':''}" data-a="cat" data-x="${c}">${n}</button>`).join('')}</div>
-${S.cat==='trak'&&!q?'<p class="note">Zelfgemaakt of iets anders? Kies wat er het meest op lijkt. Neem je het mee naar huis, dan hoef je het nu niet te tellen.</p>':''}${S.cat==='warm'&&!q?'<p class="note">Een opscheplepel is een gewone volle lepel waarmee je opschept, ongeveer 50 à 60 g. Een flinke berg telt als twee.</p>':''}
-${r.map(x=>{const h=(q||S.cat==='alles')&&x.c!==cc?`<h2>${CAT[x.c]}</h2>`:'';cc=x.c;return h+`<div class="it row"><div><b>${E(x.n)}</b><br><span class="sub">${E(x.u)}: ${F(x.v)} g${Math.abs(x.a-x.v)>=5?` (andere lijst: ${F(x.a)})`:''}</span></div><div class="st">${S.cart[x.n]?`<button data-a="min" data-x="${E(x.n)}" aria-label="Minder ${E(x.n)}">−</button><output>${F(S.cart[x.n].q)}</output>`:''}<button data-a="half" data-x="${E(x.n)}" aria-label="Halve ${E(x.n)} erbij">+½</button><button class="p" data-a="plus" data-x="${E(x.n)}" aria-label="Meer ${E(x.n)}">+1</button></div></div>`}).join('')||`<p class="note">${q?'Niet gevonden.':'Nog geen eigen producten.'} Heb je het pak? Scan het dan.</p>`}
+${gs.length>1?`<div class="gr">${gs.map(g=>`<button class="${S.g===g?'on':''}" aria-pressed="${S.g===g}" data-a="grp" data-x="${g}">${S.cat==='lunch'&&g==='hartig'?'Warme hap':GR[g]}</button>`).join('')}</div>`:''}
+${S.cat==='trak'&&!q?'<p class="note">Zelfgemaakt of iets anders? Kies wat er het meest op lijkt. Neem je het mee naar huis, dan hoef je het nu niet te tellen.</p>':''}${S.cat==='avond'&&!q?'<p class="note">Een opscheplepel is een gewone volle lepel waarmee je opschept, ongeveer 50 à 60 g. Een flinke berg telt als twee.</p>':''}
+${r.map(x=>{const h=kop&&!q&&x.c!==cc?`<h2>${S.cat==='lunch'&&x.c==='hartig'?'Warme hap':GR[x.c]}</h2>`:'';cc=x.c;return h+`<div class="it row"><div><b>${E(x.n)}</b><br><span class="sub">${E(x.u)}: ${F(x.v)} g${Math.abs(x.a-x.v)>=5?` (andere lijst: ${F(x.a)})`:''}</span></div><div class="st">${S.cart[x.n]?`<button data-a="min" data-x="${E(x.n)}" aria-label="Minder ${E(x.n)}">−</button><output>${F(S.cart[x.n].q)}</output>`:''}<button data-a="half" data-x="${E(x.n)}" aria-label="Halve ${E(x.n)} erbij">+½</button><button class="p" data-a="plus" data-x="${E(x.n)}" aria-label="Meer ${E(x.n)}">+1</button></div></div>`}).join('')||`<p class="note">${q?'Niet gevonden.':'Nog geen eigen producten.'} Heb je het pak? Scan het dan.</p>`}
 ${B('pack','Product scannen of uitrekenen')}${B('home','Terug naar het begin')}`]},
 pack(){const p=S.pk,kn=Object.entries(D.prod).sort((a,b)=>b[1].t-a[1].t);return['Product scannen','Maak een foto van de streepjescode.',`${lateNote()}
 <label class="scan" for="ph">Maak een foto van de code<input id="ph" type="file" accept="image/*" capture="environment"></label>
@@ -250,7 +396,7 @@ ${D.fav.length?`<h2>Bewaarde maaltijden</h2>${D.fav.map((f,i)=>`<div class="it r
 ${D.own.length?`<h2>Eigen producten</h2>${D.own.map((f,i)=>`<div class="it row"><span>${E(f.n)}, ${F(f.v)} g</span>${B('down','Wis','',i)}</div>`).join('')}`:''}
 <h2>Back-up</h2><p>Wis je de browsergegevens, dan ben je alles kwijt. Een foto van een code wordt alleen op je telefoon gelezen en niet bewaard. Bij een nieuw product gaat alleen het productnummer naar Open Food Facts. Kopieer de tekst en bewaar hem in je notities.</p>${B('copy','Kopieer back-up')}
 <label for="bk">Back-up terugzetten</label><textarea id="bk" rows="3" placeholder="Plak hier je back-up"></textarea>${B('rest','Zet terug')}<p role="status">${E(S.msg)}</p>
-<h2>Waar komen de getallen vandaan?</h2><p class="sub">Koolhydratenlijsten van Radboudumc en Rivas, krentenbol van ZGT. Verschillen ze, dan rekent de app meestal met het laagste getal, omdat te veel invoeren een lage glucose kan geven. Bij pasta is het hogere getal gekozen, omdat twee bronnen daarop uitkomen. Het advies voor vergeten maaltijden komt van Medtronic.</p>${B('home','Klaar','go full')}`]}};
+<h2>Waar komen de getallen vandaan?</h2><p class="sub">Koolhydratenlijsten van Radboudumc, Rivas en Maasstad Ziekenhuis. De wrap komt van een productlabel. Een bakje chips is berekend uit een zakje van 30 g. Verschillen ze, dan rekent de app meestal met het laagste getal, omdat te veel invoeren een lage glucose kan geven. Bij pasta is het hogere getal gekozen, omdat twee bronnen daarop uitkomen. Het advies voor vergeten maaltijden komt van Medtronic.</p>${B('home','Klaar','go full')}`]}};
 
 const gr=x=>num(String(x).trim().replace(/^(\d)\.(\d{3})\b/,'$1$2'));
 const packOf=()=>{const k=S.pk,p=num(k.p),w=gr(k.w),st=num(k.s),q=num(k.q),g=gr(k.g),W=w>=10&&w<=5000;let a=NaN,l='',why='';
@@ -287,9 +433,9 @@ const leave=v=>{if(S.late&&['home','hist','set'].includes(v))clear();if(v!=='hom
 const go=v=>{leave(v);S.v=v;S.msg='';draw(1);if(location.hash!=='#v-'+S.v)location.hash='v-'+S.v};
 addEventListener('hashchange',()=>{const v=location.hash.slice(3);if(V[v]&&v!==S.v&&D.ok&&v!=='start'){leave(v);S.v=v;S.msg='';draw(1)}});
 const find=n=>D.own.find(x=>x.n===n)||DB.find(x=>x.n===n)||S.cart[n];
-const A={ok(){D.ok=true;save('ok');go('home')},home(){S.q='';go('home')},cat(x){S.cat=x;S.q='';go('list')},
+const A={ok(){D.ok=true;save('ok');go('home')},home(){S.q='';go('home')},grp(x){S.g=S.g===x?'':x;draw()},cat(x){S.cat=x;S.g='';S.q='';go('list')},
 plus(x){add(find(x),1);draw()},min(x){add(find(x),-1);draw()},half(x){add(find(x),.5);draw()},
-all(){S.cat='alles';S.q='';go('list')},hist(){S.open=0;S.max=40;go('hist')},hf(x){S.hf=x;S.open=0;S.msg='';draw()},open(x){S.open=+x;draw()},more(){S.max+=40;draw()},
+all(){S.cat='alles';S.g='';S.q='';go('list')},hist(){S.open=0;S.max=40;go('hist')},hf(x){S.hf=x;S.open=0;S.msg='';draw()},open(x){S.open=+x;draw()},more(){S.max+=40;draw()},
 rate(k){const x=D.log.find(l=>l.t==S.open);if(!x)return;x.r=x.r===k?'':k;save('log');draw()},
 again(){const x=D.log.find(l=>l.t==S.open);if(!x?.c)return;clear();x.c.forEach(y=>S.cart[y.n]={...y});go('result')},
 async team2(){const t=hits().map(x=>`${new Date(x.t).toLocaleDateString('nl-NL')} ${hm(x.t)} | ${x.g} g | ${x.d} | ${x.r?RT[x.r]:'niet beoordeeld'}${x.o?' | '+x.o:''}`).join('\n');try{await navigator.clipboard.writeText(t);S.msg='Gekopieerd. Plak het in een bericht of notitie.'}catch{S.msg='Kopiëren lukt niet in deze browser.'}draw()},
@@ -300,7 +446,7 @@ const nm=k.n.trim()||'Uit pak',v=Math.round(o.g*10)/10,b0=nm+' ('+o.l+')';let ba
 if(k.n.trim()){const c=k.code||'n:'+nm.toLowerCase();D.prod[c]={n:nm,p:k.p,w:k.w,s:k.s,t:Date.now()};save('prod')}
 D.own=[x,...D.own.filter(o=>o.n!==base)].slice(0,100);save('own');add(x,1);S.pk=PK();go('result')},
 pm(x){S.pk.m=x;draw()},pnew(){job++;S.pk=PK();S.msg='';draw(1)},prod(c){const k=D.prod[c];S.pk={...PK(),code:/^\d+$/.test(c)?c:'',n:k.n,p:k.p,w:k.w,s:k.s};S.msg='';draw(1)},dprod(c){delete D.prod[c];save('prod');draw()},
-late(){clear();go('late')},l1(){S.late=Date.now();S.cat='brood';go('list')},l2(){go('late2')},set(){go('set')},result(){go('result')},back(){go('list')},stop(){clear();go('home')},
+late(){clear();go('late')},l1(){S.late=Date.now();S.cat='lunch';S.g='';go('list')},l2(){go('late2')},set(){go('set')},result(){go('result')},back(){go('list')},stop(){clear();go('home')},
 plan(){const c=D.plan.c,t=D.plan.t;clear();c.forEach(y=>S.cart[y.n]={...y});S.pl=t;go('result')},noplan(){D.plan=null;save('plan');draw()},later(){D.plan={t:Date.now(),c:lines()};save('plan');clear();go('home')},
 usual(){const u=usual();if(!u)return draw();clear();u.c.forEach(y=>S.cart[y.n]={...y});go('result')},
 undo(){const x=D.log.shift();save('log');S.undo=0;clear();if(x?.c&&!/^Achteraf/.test(x.d))x.c.forEach(y=>S.cart[y.n]={...y});keepDraft();draw(1)},
@@ -320,7 +466,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='ph'&&t.files[
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'||t.id==='hq'){const i=t.id;S[i]=t.value;below(i)}else if(t.dataset.n){const x=D.log.find(l=>l.t==t.dataset.n);if(x){x.o=t.value;save('log')}}else if(t.dataset.p){S.pk[t.dataset.p]=t.value;packOut()}else if(t.dataset.f){const v=num(t.value);D.fix[t.dataset.f]=v>0&&v<=150?String(Math.round(v)):'';save('fix')}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(S.v==='result'||S.v==='home')&&document.activeElement?.id!=='fn')draw()});
 const h=window.claude?.hot;h?.snapshot?.(()=>S);
-const boot=d=>{if(d?.v&&V[d.v])S={...S,...d,pk:{...PK(),...d.pk}};draw()};
+const boot=d=>{if(d?.v&&V[d.v])S={...S,...d,cat:CAT[d.cat]?d.cat:'ontbijt',pk:{...PK(),...d.pk}};draw()};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
 h?.ready?h.ready(boot):boot(h?.data);
