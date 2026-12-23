@@ -38,7 +38,8 @@ main{padding-block:18px 190px}
 .st{background:var(--soft);border-radius:26px;padding:3px}.st button{width:46px;min-height:44px;padding:0;text-align:center;font-size:18px;border-radius:23px;background:none}.st .p{background:var(--act);color:var(--on)}.st output{width:32px;text-align:center;font:500 20px Outfit,Figtree,sans-serif}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding:4px;scrollbar-width:none}.tabs button{flex:none;border-radius:26px}.on{background:var(--act)!important;color:var(--on)}
 #bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px 14px}
-.hero{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;margin-bottom:14px;padding:18px 20px;border-radius:26px;background:var(--top);color:#fff;box-shadow:0 12px 26px var(--sh)}.hero span{color:#e6cfe6;font-weight:400;font-size:15px}.hero b{grid-column:1;font-size:18px}.hero strong{grid-area:1/2/3/3;font:500 38px Outfit,Figtree,sans-serif;color:#ffbf7d;white-space:nowrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.two button{text-align:center}
+.hero{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;margin-bottom:14px;padding:18px 20px;border-radius:26px;background:var(--top);color:#fff;box-shadow:0 12px 26px var(--sh)}.hero span{color:#e6cfe6;font-weight:400;font-size:15px}.hero b{grid-column:1;font-size:18px}.hero strong{grid-area:1/2/3/3;font:500 38px Outfit,Figtree,sans-serif;color:#ffbf7d;white-space:nowrap}.hd{margin-top:32px}.hd h2{margin:0}.hd{margin-bottom:12px}.rm{background:var(--warn)!important}button:disabled{opacity:.4}.h input{background:var(--bg);flex:1;width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.two button{text-align:center}
 .scan{position:relative;margin:0;padding:22px;border-radius:26px;background:var(--act);color:var(--on);text-align:center;font-size:19px;box-shadow:0 10px 24px var(--sh)}.scan input{position:absolute;inset:0;opacity:0;height:100%;padding:0;cursor:pointer}.scan:focus-within{outline:3px solid var(--ink);outline-offset:3px}
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}nav button{min-height:48px;padding:8px;text-align:center;border-radius:24px;background:none;color:var(--sub)}nav .on{background:var(--soft)!important;color:var(--ink)}
 .h{background:var(--soft);border-radius:22px;padding:16px 18px;margin-bottom:10px}.h>.row>b{font:500 28px Outfit,Figtree,sans-serif;white-space:nowrap}.h .three{margin-top:12px}.h .three button,.h textarea{background:var(--bg)}.h .three button{padding:8px 4px}.h p{overflow-wrap:anywhere}.pill{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:14px;background:var(--bg);font-weight:600;font-size:15px}
@@ -299,9 +300,9 @@ trak:'<defs><linearGradient id="k1" x2="1"><stop stop-color="#5fd0c5"/><stop off
 const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('kh_'+k))??d}catch{return d}};
 let mem=true;try{localStorage.setItem('kh_t','1');localStorage.removeItem('kh_t')}catch{mem=false}
 const save=k=>{try{localStorage.setItem('kh_'+k,JSON.stringify(D[k]))}catch{mem=false}};
-const D={ok:L('ok',false),fav:L('fav',[]),own:L('own',[]),log:L('log',[]),fix:L('fix',{k:'',g:'',l:''}),team:L('team',false),plan:L('plan',null),draft:L('draft',null),prod:L('prod',{})};
+const D={ok:L('ok',false),fav:L('fav',[]),own:L('own',[]),log:L('log',[]),fix:L('fix',{k:'',g:'',l:''}),team:L('team',false),plan:L('plan',null),draft:L('draft',null),prod:L('prod',{}),hid:L('hid',[]),seed:L('seed',false)};
 const PK=()=>({code:'',n:'',p:'',w:'',s:'',m:'deel',d:'0.25',q:'1',g:'',src:''});
-let S={v:'home',cat:'ontbijt',g:'',cart:{},late:0,q:'',fixed:0,pk:PK(),msg:'',hq:'',hf:'',open:0,max:40,undo:0,pl:0};
+let S={v:'home',cat:'ontbijt',g:'',cart:{},late:0,q:'',fixed:0,pk:PK(),msg:'',hq:'',hf:'',open:0,max:40,undo:0,pl:0,ed:0,ep:0,del:null,mk:0,ef:''};
 if(D.draft&&Date.now()-D.draft.t<72e5&&D.draft.c)S.cart=D.draft.c;
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const F=n=>String(Math.round(n*10)/10).replace('.',','),num=s=>{const n=parseFloat(String(s).replace(',','.'));return Number.isFinite(n)?n:NaN};
@@ -311,8 +312,8 @@ const eaten=()=>S.fixed||Math.round(tot().v);
 const enter=()=>S.late?Math.floor(eaten()/2):eaten();
 const desc=c=>c.map(x=>(x.q===1?'':F(x.q)+'× ')+x.n).join(', ');
 const add=(x,q)=>{const o=S.cart[x.n],n=Math.min(20,Math.max(0,(o?o.q:0)+q));S.fixed=0;if(n)S.cart[x.n]={n:x.n,u:x.u,v:x.v,a:x.a,q:n};else delete S.cart[x.n];keepDraft()};
-const keepDraft=()=>{D.draft=!S.late&&lines().length?{t:Date.now(),c:S.cart}:null;save('draft')};
-const clear=()=>{S.cart={};S.fixed=0;S.late=0;S.pl=0;keepDraft();S.q='';S.msg=''};
+const keepDraft=()=>{D.draft=!S.late&&!S.mk&&lines().length?{t:Date.now(),c:S.cart}:null;save('draft')};
+const clear=()=>{S.mk=0;S.ef='';S.cart={};S.fixed=0;S.late=0;S.pl=0;keepDraft();S.q='';S.msg=''};
 const today=()=>{const d=new Date().toDateString();return D.log.filter(x=>new Date(x.t).toDateString()===d)};
 const hm=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
 const B=(a,t,c='full',x='')=>`<button class="${c}" data-a="${a}" data-x="${E(x)}">${t}</button>`;
@@ -326,6 +327,9 @@ const g={};D.log.forEach(x=>{const d=new Date(x.t);if(!x.c||/^Achteraf/.test(x.d
 const b=Object.values(g).sort((a,b)=>b.n-a.n||b.t-a.t)[0];return b&&b.n>1?b:null};
 const hero=(a,k,d,g)=>`<button class="hero" data-a="${a}"><span>${k}</span><b>${E(d)}</b><strong>${g} g</strong></button>`;
 const quick=[{n:'2 boterhammen, kaas of vlees',c:[['Boterham',2],['Kaas, vleeswaren of ei',2]]},{n:'2 boterhammen met hagelslag',c:[['Boterham',2],['Hagelslag',2]]}].map(f=>({n:f.n,c:f.c.map(([n,q])=>{const{u,v,a}=DB.find(d=>d.n===n);return{n,u,v,a,q}})}));
+// De standaardmaaltijden worden één keer gewone maaltijden, zodat ze ook te wissen zijn.
+if(!D.seed){D.fav=[...D.fav,...quick.filter(x=>!D.fav.some(f=>f.n===x.n))];D.seed=true;save('fav');save('seed')}
+const delNote=()=>S.del?`<p class="note" role="status"><b>${E(S.del.n)}</b> ${S.del.k==='hid'?'verborgen':'gewist'}. <button data-a="back1" style="background:var(--bg);margin-left:6px">Ongedaan maken</button></p>`:'';
 const lateNote=()=>S.late?`<p class="note">Je was vergeten in te voeren. Tel wat je <b>al gegeten</b> hebt. Daarna zie je de helft.</p>`:'';
 
 const V={
@@ -343,7 +347,7 @@ ${D.plan?hero('plan','Klaargezet, '+day(D.plan.t).toLowerCase()+' om '+hm(D.plan
 ${(()=>{const u=!lines().length&&!D.plan&&usual();return u?hero('usual','Wat je meestal rond deze tijd eet',desc(u.c),Math.round(tot(u.c).v)):''})()}
 <div class="cats">${Object.keys(PIC).map(c=>`<button data-a="cat" data-x="${c}"><svg viewBox="0 0 160 124" aria-hidden="true">${PIC[c]}</svg>${CAT[c]}</button>`).join('')}</div>
 <div class="two">${B('pack','Product scannen','')}${B('late','Vergeten','')}</div>
-<h2>In één tik</h2>${[...D.fav,...quick].map((f,i)=>`<button class="fav row" data-a="fav" data-x="${i}"><span>${E(f.n)}</span><b>${Math.round(tot(f.c).v)} g</b></button>`).join('')}
+<div class="row hd"><h2>In één tik</h2>${B('ed',S.ed?'Klaar':'Aanpassen',S.ed?'on':'')}</div>${S.ed?delNote():''}${D.fav.map((f,i)=>S.ed?`<div class="h"><div class="row"><input id="rn${i}" data-rn="${i}" maxlength="40" aria-label="Naam" value="${E(f.n)}"><b>${Math.round(tot(f.c).v)} g</b></div><div class="three"><button data-a="fup" data-x="${i}" ${i?'':'disabled'}>Omhoog</button><button data-a="fcont" data-x="${i}">Inhoud</button><button class="rm" data-a="frm" data-x="${i}">Wis</button></div></div>`:`<button class="fav row" data-a="fav" data-x="${i}"><span>${E(f.n)}</span><b>${Math.round(tot(f.c).v)} g</b></button>`).join('')||'<p class="sub">Nog geen vaste maaltijden.</p>'}${S.ed||!D.fav.length?B('fnew','Nieuwe maaltijd maken'):''}
 
 <h2>Vandaag ingevoerd</h2>${t.length?`<p><b>${t.length}×</b>, voor het laatst om ${hm(Math.max(...t.map(x=>x.t)))}.</p>${B('hist','Bekijk historie')}`:'<p class="sub">Nog niets.</p>'}
 ${B('set','Instellingen en back-up')}`]},
@@ -353,15 +357,16 @@ ${r.slice(0,S.max).map(x=>{const d=day(x.t),h=d===dd?'':`<h2>${d}</h2>`;dd=d;ret
 ${r.length>S.max?B('more','Toon meer'):''}${r.length?B('team2','Kopieer deze lijst voor je diabetesteam'):''}<p role="status">${E(S.msg)}</p>
 <p class="sub" style="margin-top:14px">Hoog of laag komt niet altijd door het tellen. Ook beweging, stress en het moment van invoeren tellen mee. De app past daarom niets vanzelf aan.</p>`]},
 list(){const own=D.own.map(x=>({...x,c:'eigen'})),q=S.q.trim().toLowerCase();
-const mo=MO[S.cat]||Object.keys(GR),all=[...own,...DB],pq=plat(q);
+const mo=MO[S.cat]||Object.keys(GR),hd=new Set(D.hid),all=[...own,...DB].filter(x=>q||!hd.has(x.n)),pq=plat(q);
 const opn=q?all.filter(x=>plat(x.n).includes(pq)):[];
-let r=q?(opn.length?opn:all.filter(x=>plat(x.u+' '+GR[x.c]).includes(pq))).sort((a,b)=>plat(b.n).startsWith(pq)-plat(a.n).startsWith(pq)):S.cat==='trak'?TRAK.map(n=>DB.find(x=>x.n===n)):mo.flatMap(g=>all.filter(x=>x.c===g&&(S.cat!=='lunch'||g!=='hartig'||LU.includes(x.n))));
+let r=q?(opn.length?opn:all.filter(x=>plat(x.u+' '+GR[x.c]).includes(pq))).sort((a,b)=>plat(b.n).startsWith(pq)-plat(a.n).startsWith(pq)):S.cat==='trak'?TRAK.filter(n=>!hd.has(n)).map(n=>DB.find(x=>x.n===n)):mo.flatMap(g=>all.filter(x=>x.c===g&&(S.cat!=='lunch'||g!=='hartig'||LU.includes(x.n))));
 const gs=q||S.cat==='trak'?[]:mo.filter(g=>r.some(x=>x.c===g));if(gs.includes(S.g))r=r.filter(x=>x.c===S.g);let cc='';const kop=S.cat!=='trak'||q;
 return[q?'Zoeken':S.cat==='alles'?'Lijst':CAT[S.cat],S.cat==='tussen'&&!q?'Voor tussendoor en ’s avonds. +1 is een hele portie.':'+1 is een hele portie, +½ een halve.',`${lateNote()}<input id="q" type="search" aria-label="Zoek eten" placeholder="Zoek, bijvoorbeeld rijst" value="${E(S.q)}">
 <div class="tabs">${Object.entries(CAT).map(([c,n])=>`<button class="${c===S.cat&&!q?'on':''}" data-a="cat" data-x="${c}">${n}</button>`).join('')}</div>
-${gs.length>1?`<div class="gr">${gs.map(g=>`<button class="${S.g===g?'on':''}" aria-pressed="${S.g===g}" data-a="grp" data-x="${g}">${S.cat==='lunch'&&g==='hartig'?'Warme hap':GR[g]}</button>`).join('')}</div>`:''}
+${S.mk?'<p class="note">Je stelt een vaste maaltijd samen. Er wordt nu niets ingevoerd.</p>':''}${S.late?'':B('ep',S.ep?'Klaar met aanpassen':'Lijst aanpassen',S.ep?'full on':'full')}${S.ep?delNote()+(D.hid.length?`<p class="sub" style="margin-top:10px">${D.hid.length} verborgen. Je vindt ze nog wel via zoeken.</p>${B('showall','Alles terugzetten')}`:''):''}
+${gs.length>1?`<div class="gr" style="margin-top:12px">${gs.map(g=>`<button class="${S.g===g?'on':''}" aria-pressed="${S.g===g}" data-a="grp" data-x="${g}">${S.cat==='lunch'&&g==='hartig'?'Warme hap':GR[g]}</button>`).join('')}</div>`:''}
 ${S.cat==='trak'&&!q?'<p class="note">Zelfgemaakt of iets anders? Kies wat er het meest op lijkt. Neem je het mee naar huis, dan hoef je het nu niet te tellen.</p>':''}${S.cat==='avond'&&!q?'<p class="note">Een opscheplepel is een gewone volle lepel waarmee je opschept, ongeveer 50 à 60 g. Een flinke berg telt als twee.</p>':''}
-${r.map(x=>{const h=kop&&!q&&x.c!==cc?`<h2>${S.cat==='lunch'&&x.c==='hartig'?'Warme hap':GR[x.c]}</h2>`:'';cc=x.c;return h+`<div class="it row"><div><b>${E(x.n)}</b><br><span class="sub">${E(x.u)}: ${F(x.v)} g${Math.abs(x.a-x.v)>=5?` (andere lijst: ${F(x.a)})`:''}</span></div><div class="st">${S.cart[x.n]?`<button data-a="min" data-x="${E(x.n)}" aria-label="Minder ${E(x.n)}">−</button><output>${F(S.cart[x.n].q)}</output>`:''}<button data-a="half" data-x="${E(x.n)}" aria-label="Halve ${E(x.n)} erbij">+½</button><button class="p" data-a="plus" data-x="${E(x.n)}" aria-label="Meer ${E(x.n)}">+1</button></div></div>`}).join('')||`<p class="note">${q?'Niet gevonden.':'Nog geen eigen producten.'} Heb je het pak? Scan het dan.</p>`}
+${r.map(x=>{const h=kop&&!q&&x.c!==cc?`<h2>${S.cat==='lunch'&&x.c==='hartig'?'Warme hap':GR[x.c]}</h2>`:'';cc=x.c;return h+`<div class="it row"><div><b>${E(x.n)}</b><br><span class="sub">${E(x.u)}: ${F(x.v)} g${Math.abs(x.a-x.v)>=5?` (andere lijst: ${F(x.a)})`:''}</span></div>${S.ep?(hd.has(x.n)?B('show','Terugzetten','',x.n):B('hide',x.c==='eigen'?'Wis':'Verberg','rm',x.n)):`<div class="st">${S.cart[x.n]?`<button data-a="min" data-x="${E(x.n)}" aria-label="Minder ${E(x.n)}">−</button><output>${F(S.cart[x.n].q)}</output>`:''}<button data-a="half" data-x="${E(x.n)}" aria-label="Halve ${E(x.n)} erbij">+½</button><button class="p" data-a="plus" data-x="${E(x.n)}" aria-label="Meer ${E(x.n)}">+1</button></div>`}</div>`}).join('')||`<p class="note">${q?'Niet gevonden.':'Nog geen eigen producten.'} Heb je het pak? Scan het dan.</p>`}
 ${B('pack','Product scannen of uitrekenen')}${B('home','Terug naar het begin')}`]},
 pack(){const p=S.pk,kn=Object.entries(D.prod).sort((a,b)=>b[1].t-a[1].t);return['Product scannen','Maak een foto van de streepjescode.',`${lateNote()}
 <label class="scan" for="ph">Maak een foto van de code<input id="ph" type="file" accept="image/*" capture="environment"></label>
@@ -380,6 +385,7 @@ late(){return['Vergeten?','Goed dat je het nu nog nakijkt.',`<p class="note warn
 late2(){return['Geen koolhydraten invoeren','Je at 30 minuten of langer geleden.',`<ol><li>Open de bolusfunctie op je pomp.</li><li>Laat de koolhydraten op <b>0 g</b> staan.</li><li>Stelt de pomp een correctie voor? Volg dan je afspraken met je team.</li><li>Stelt de pomp niets voor, dan hoef je niets te doen.</li></ol><p class="sub" style="margin-top:14px">Dit is het advies van Medtronic voor de 780G in SmartGuard. Buiten SmartGuard geldt het niet: volg dan je eigen afspraken.</p>`+B('home','Klaar','go full')]},
 result(){const t=tot(),e=enter(),last=D.log.filter(x=>Date.now()-x.t<36e5).sort((a,b)=>b.t-a.t)[0],alc=lines().some(x=>/^(Bier|Wijn)/.test(x.n));
 if(!e)return['Niets in te voeren','Hier zitten geen koolhydraten in.',`<p class="big">0<small>gram</small></p>${B('stop','Klaar','go full')}${B('back','Nog iets toevoegen')}`];
+if(S.mk)return[S.ef?'Maaltijd aanpassen':'Nieuwe maaltijd','Dit bewaart alleen. Er wordt niets ingevoerd.',`<p class="big">${e}<small>gram</small></p>${lines().map(x=>`<div class="it row"><span>${F(x.q)}× ${E(x.n)}</span><b>${F(x.v*x.q)} g</b></div>`).join('')}<label for="fn">Naam</label><input id="fn" maxlength="40" value="${E(S.ef||desc(lines()).slice(0,40))}">${B('sfav','Bewaar maaltijd','full on')}${B('back','Iets toevoegen of weghalen')}${B('stop','Annuleren')}`];
 return[S.late?'Voer de helft in':'Voer dit in op je pomp',S.fixed?'Je vaste hoeveelheid':'Koolhydraten',`<p class="big">${e}<small> gram</small></p>
 ${S.late?`<p class="note">Je at ${eaten()} g. De helft is ${e} g, naar het Medtronic-advies binnen 30 minuten na het begin van de maaltijd. Alleen in SmartGuard.</p>`:''}
 ${last?`<p class="note warn"><b>Let op:</b> om ${hm(last.t)} voerde je al ${last.g} g in. Tel nu alleen wat er nieuw bij komt.</p>`:''}
@@ -392,7 +398,7 @@ ${B('done','Ik heb het ingevoerd','go full')}${S.late||S.fixed?'':B('later','Zet
 ${S.fixed?'':`<h2>Je maaltijd</h2>${lines().map(x=>`<div class="it row"><span>${F(x.q)}× ${E(x.n)}</span><b>${F(x.v*x.q)} g</b></div>`).join('')}
 <label for="fn">Eet je dit vaker? Bewaar als één tik</label><input id="fn" maxlength="40" value="${E(desc(lines()).slice(0,40))}">${B('sfav','Bewaar deze maaltijd')}<p role="status">${E(S.msg)}</p>${B('back','Nog iets toevoegen')}`}${B('stop','Annuleren')}`]},
 set(){return['Instellingen','',`<h2>Vergeten maaltijd</h2><p>Medtronic-advies in SmartGuard: binnen 30 minuten de helft van de koolhydraten, daarna geen koolhydraten meer en alleen een correctie als de pomp die voorstelt.</p>${B('team',D.team?'Staat aan: besproken met mijn team':'Zet aan: ik heb dit besproken met mijn team',D.team?'full on':'full')}
-${D.fav.length?`<h2>Bewaarde maaltijden</h2>${D.fav.map((f,i)=>`<div class="it row"><span>${E(f.n)}</span>${B('dfav','Wis','',i)}</div>`).join('')}`:''}
+${location.protocol==='https:'&&self!==top?'':`<h2>Deel de app</h2><p>Stuurt alleen de link. Jouw maaltijden en historie gaan niet mee.</p>${B('share','Deel de app')}`}
 ${D.own.length?`<h2>Eigen producten</h2>${D.own.map((f,i)=>`<div class="it row"><span>${E(f.n)}, ${F(f.v)} g</span>${B('down','Wis','',i)}</div>`).join('')}`:''}
 <h2>Back-up</h2><p>Wis je de browsergegevens, dan ben je alles kwijt. Een foto van een code wordt alleen op je telefoon gelezen en niet bewaard. Bij een nieuw product gaat alleen het productnummer naar Open Food Facts. Kopieer de tekst en bewaar hem in je notities.</p>${B('copy','Kopieer back-up')}
 <label for="bk">Back-up terugzetten</label><textarea id="bk" rows="3" placeholder="Plak hier je back-up"></textarea>${B('rest','Zet terug')}<p role="status">${E(S.msg)}</p>
@@ -429,17 +435,17 @@ const sl=document.querySelector('.tabs')?.scrollLeft||0,fl=document.activeElemen
 const n=lines().length,b=n&&['home','list','pack'].includes(S.v),nv=['home','list','hist','pack','set'].includes(S.v);$('bar').hidden=!nv;$('next').hidden=!b;$('nav').querySelectorAll('button').forEach(x=>{const o=x.dataset.t===S.v;x.className=o?'on':'';o?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});if(b)$('next').textContent=`Verder met ${Math.round(tot().v)} g`;if(S.v==='pack')packOut();const tb=document.querySelector('.tabs');if(tb&&!top)tb.scrollLeft=sl;if(fl&&!top)[...document.querySelectorAll('[aria-label]')].find(x=>x.getAttribute('aria-label')===fl)?.focus({preventScroll:true});if(top)scrollTo(0,0)};
 // zoekveld zelf blijft staan, anders hapert het Android-toetsenbord
 const below=i=>{const el=$(i),t=document.createElement('div'),v=V[S.v]();t.innerHTML=v[2];while(el.nextSibling)el.nextSibling.remove();const n=t.querySelector('#'+i);while(n.nextSibling)el.parentNode.append(n.nextSibling);$('ti').textContent=v[0]};
-const leave=v=>{if(S.late&&['home','hist','set'].includes(v))clear();if(v!=='home')S.undo=0};
+const leave=v=>{if((S.late||S.mk)&&['home','hist','set'].includes(v))clear();S.ed=S.ep=0;S.del=null;if(v!=='home')S.undo=0};
 const go=v=>{leave(v);S.v=v;S.msg='';draw(1);if(location.hash!=='#v-'+S.v)location.hash='v-'+S.v};
 addEventListener('hashchange',()=>{const v=location.hash.slice(3);if(V[v]&&v!==S.v&&D.ok&&v!=='start'){leave(v);S.v=v;S.msg='';draw(1)}});
 const find=n=>D.own.find(x=>x.n===n)||DB.find(x=>x.n===n)||S.cart[n];
-const A={ok(){D.ok=true;save('ok');go('home')},home(){S.q='';go('home')},grp(x){S.g=S.g===x?'':x;draw()},cat(x){S.cat=x;S.g='';S.q='';go('list')},
+const A={ok(){D.ok=true;save('ok');go('home')},home(){S.q='';go('home')},grp(x){S.g=S.g===x?'':x;draw()},cat(x){const e=S.v==='list'&&S.ep;S.cat=x;S.g='';S.q='';go('list');if(e){S.ep=1;draw()}},
 plus(x){add(find(x),1);draw()},min(x){add(find(x),-1);draw()},half(x){add(find(x),.5);draw()},
 all(){S.cat='alles';S.g='';S.q='';go('list')},hist(){S.open=0;S.max=40;go('hist')},hf(x){S.hf=x;S.open=0;S.msg='';draw()},open(x){S.open=+x;draw()},more(){S.max+=40;draw()},
 rate(k){const x=D.log.find(l=>l.t==S.open);if(!x)return;x.r=x.r===k?'':k;save('log');draw()},
 again(){const x=D.log.find(l=>l.t==S.open);if(!x?.c)return;clear();x.c.forEach(y=>S.cart[y.n]={...y});go('result')},
 async team2(){const t=hits().map(x=>`${new Date(x.t).toLocaleDateString('nl-NL')} ${hm(x.t)} | ${x.g} g | ${x.d} | ${x.r?RT[x.r]:'niet beoordeeld'}${x.o?' | '+x.o:''}`).join('\n');try{await navigator.clipboard.writeText(t);S.msg='Gekopieerd. Plak het in een bericht of notitie.'}catch{S.msg='Kopiëren lukt niet in deze browser.'}draw()},
-fav(x){const f=[...D.fav,...quick][x];clear();f.c.forEach(y=>S.cart[y.n]={...y});go('result')},
+fav(x){const f=D.fav[x];if(!f)return draw();clear();f.c.forEach(y=>S.cart[y.n]={...y});go('result')},
 pack(){go('pack')},deel(x){S.pk.d=x;draw()},
 padd(){const o=packOf(),k=S.pk;if(o.why){$('po').className='note warn';$('po').scrollIntoView({block:'center'});return}
 const nm=k.n.trim()||'Uit pak',v=Math.round(o.g*10)/10,b0=nm+' ('+o.l+')';let base=b0;for(let i=2;S.cart[base]&&S.cart[base].v!==v;i++)base=b0+' '+i;const x={n:base,u:'portie',v,a:v};
@@ -452,18 +458,26 @@ usual(){const u=usual();if(!u)return draw();clear();u.c.forEach(y=>S.cart[y.n]={
 undo(){const x=D.log.shift();save('log');S.undo=0;clear();if(x?.c&&!/^Achteraf/.test(x.d))x.c.forEach(y=>S.cart[y.n]={...y});keepDraft();draw(1)},
 done(){lock=Date.now()+500;if(S.pl){D.plan=null;save('plan')}D.log=[{t:Date.now(),g:enter(),d:(S.late?'Achteraf, helft: ':'')+(S.fixed?'Vaste hoeveelheid':desc(lines())),...(!S.fixed&&{c:lines()})},...D.log].slice(0,1000);save('log');clear();S.undo=1;go('home')},
 del(x){D.log=D.log.filter(l=>l.t!=x);save('log');draw()},
-sfav(){const n=$('fn').value.trim()||'Mijn maaltijd';D.fav=[{n,c:lines()},...D.fav.filter(f=>f.n!==n)].slice(0,30);save('fav');S.msg='Bewaard. Hij staat nu op het beginscherm.';draw()},
-dfav(x){D.fav.splice(x,1);save('fav');draw()},down(x){D.own.splice(x,1);save('own');draw()},team(){D.team=!D.team;save('team');draw()},
-async copy(){const t=JSON.stringify({fav:D.fav,own:D.own,fix:D.fix,log:D.log,prod:D.prod});try{await navigator.clipboard.writeText(t);S.msg='Gekopieerd.';draw()}catch{$('bk').value=t;$('bk').select()}},
+sfav(){const n=$('fn').value.trim()||'Mijn maaltijd',f={n,c:lines()},at=D.fav.findIndex(x=>x.n===(S.ef||n)),l=D.fav.filter(x=>x.n!==n&&(!S.ef||x.n!==S.ef));l.splice(at<0?0:Math.min(at,l.length),0,f);D.fav=l.slice(0,30);save('fav');if(S.mk){clear();go('home');S.ed=1;return draw()}S.msg='Bewaard. Hij staat nu op het beginscherm.';draw()},
+ed(){S.ed=S.ed?0:1;S.del=null;draw()},ep(){S.ep=S.ep?0:1;S.del=null;draw()},
+frm(x){const f=D.fav.splice(x,1)[0];if(!f)return;S.del={k:'fav',i:+x,f,n:f.n};save('fav');draw()},fup(x){x=+x;if(x>0){D.fav.splice(x-1,0,D.fav.splice(x,1)[0]);S.del=null;save('fav');draw()}},
+fcont(x){const f=D.fav[x];clear();S.mk=1;S.ef=f.n;f.c.forEach(y=>S.cart[y.n]={...y});go('result')},fnew(){clear();S.mk=1;S.cat='lunch';S.g='';go('list')},
+hide(n){const i=D.own.findIndex(x=>x.n===n);if(i>=0){S.del={k:'own',i,f:D.own.splice(i,1)[0],n};save('own')}else{D.hid=[...new Set([...D.hid,n])];S.del={k:'hid',n};save('hid')}draw()},
+show(n){D.hid=D.hid.filter(x=>x!==n);S.del=null;save('hid');draw()},showall(){D.hid=[];S.del=null;save('hid');draw()},
+back1(){const d=S.del;if(!d)return;if(d.k==='hid')D.hid=D.hid.filter(x=>x!==d.n);else D[d.k].splice(d.i,0,d.f);save(d.k);S.del=null;draw()},
+async share(){const url=location.href.split('#')[0];try{if(navigator.share)return await navigator.share({title:'Kolydraadje',text:'Koolhydraten tellen zonder weegschaal. Open in Chrome en kies Toevoegen aan startscherm.',url})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);S.msg='Link gekopieerd.'}catch{S.msg=url}draw()},
+down(x){D.own.splice(x,1);save('own');draw()},team(){D.team=!D.team;save('team');draw()},
+async copy(){const t=JSON.stringify({fav:D.fav,own:D.own,fix:D.fix,log:D.log,prod:D.prod,hid:D.hid});try{await navigator.clipboard.writeText(t);S.msg='Gekopieerd.';draw()}catch{$('bk').value=t;$('bk').select()}},
 rest(){try{const j=JSON.parse($('bk').value),n=v=>typeof v==='number'&&v>=0&&v<=5000,it=x=>x&&typeof x.n==='string'&&typeof x.u==='string'&&n(x.v)&&n(x.a);
 if(!Array.isArray(j.fav)||!Array.isArray(j.own)||!Array.isArray(j.log)||!j.fav.every(f=>f&&typeof f.n==='string'&&Array.isArray(f.c)&&f.c.every(x=>it(x)&&n(x.q)))||!j.own.every(it)||!j.log.every(x=>x&&n(x.g)&&typeof x.t==='number'&&typeof x.d==='string'))throw 0;
 D.fav=j.fav;D.own=j.own;D.log=j.log.map(x=>({t:x.t,g:x.g,d:x.d,...(RT[x.r]&&{r:x.r}),...(typeof x.o==='string'&&{o:x.o.slice(0,300)}),...(Array.isArray(x.c)&&x.c.every(y=>it(y)&&n(y.q))&&{c:x.c})}));for(const k of'kgl'){const v=num(j.fix?.[k]);D.fix[k]=v>0&&v<=150?String(Math.round(v)):''}
 D.prod={};for(const[c,x]of Object.entries(j.prod||{}))if(x&&[x.n,x.p,x.w,x.s].every(y=>typeof y==='string')&&n(num(x.p)))D.prod[c]={n:x.n.slice(0,60),p:x.p,w:x.w,s:x.s,t:+x.t||0};
-['fav','own','log','fix','prod'].forEach(save);S.msg='Teruggezet.'}catch{S.msg='Dit is geen geldige back-up. Er is niets veranderd.'}draw()}};
+D.hid=Array.isArray(j.hid)?j.hid.filter(x=>typeof x==='string'):[];
+['fav','own','log','fix','prod','hid'].forEach(save);S.msg='Teruggezet.'}catch{S.msg='Dit is geen geldige back-up. Er is niets veranderd.'}draw()}};
 let lock=0;
 document.addEventListener('click',e=>{if(Date.now()<lock)return;const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.x)});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='ph'&&t.files[0])scan(t.files[0])});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'||t.id==='hq'){const i=t.id;S[i]=t.value;below(i)}else if(t.dataset.n){const x=D.log.find(l=>l.t==t.dataset.n);if(x){x.o=t.value;save('log')}}else if(t.dataset.p){S.pk[t.dataset.p]=t.value;packOut()}else if(t.dataset.f){const v=num(t.value);D.fix[t.dataset.f]=v>0&&v<=150?String(Math.round(v)):'';save('fix')}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'||t.id==='hq'){const i=t.id;S[i]=t.value;below(i)}else if(t.dataset.n){const x=D.log.find(l=>l.t==t.dataset.n);if(x){x.o=t.value;save('log')}}else if(t.dataset.rn){const f=D.fav[t.dataset.rn],v=t.value.trim();if(f&&v&&!D.fav.some(x=>x!==f&&x.n===v)){f.n=v;save('fav')}}else if(t.dataset.p){S.pk[t.dataset.p]=t.value;packOut()}else if(t.dataset.f){const v=num(t.value);D.fix[t.dataset.f]=v>0&&v<=150?String(Math.round(v)):'';save('fix')}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(S.v==='result'||S.v==='home')&&document.activeElement?.id!=='fn')draw()});
 const h=window.claude?.hot;h?.snapshot?.(()=>S);
 const boot=d=>{if(d?.v&&V[d.v])S={...S,...d,cat:CAT[d.cat]?d.cat:'ontbijt',pk:{...PK(),...d.pk}};draw()};
